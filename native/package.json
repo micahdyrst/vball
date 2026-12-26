@@ -1,0 +1,18 @@
+{
+  "name": "courtside-ios",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:www": "sh build-www.sh",
+    "ios:add": "npx cap add ios",
+    "ios:sync": "sh build-www.sh && npx cap sync ios",
+    "ios:open": "npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.0.0",
+    "@capacitor/ios": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.0.0"
+  }
+}

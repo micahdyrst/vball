@@ -1,0 +1,6 @@
+{
+  "appId": "com.example.courtside",
+  "appName": "Courtside",
+  "webDir": "www",
+  "ios": { "contentInset": "always", "backgroundColor": "#0b1b3a" }
+}
