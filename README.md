@@ -10,7 +10,9 @@ css/
   base.css              layout, theme, roster, drills, original match styles
   features.css          court graphics, one-screen match layouts, practice match, analytics
   learn.css             lessons, rotations, quiz, practice runner
+  design.css            the look: type, colors, page headings, courts, phone tab bar. Loaded last
   extras.css            counters, play log, schedule, calendar, reports, trends, guide
+fonts/                  Sofia Sans and Sofia Sans Extra Condensed (free, Open Font License)
 js/   (loaded in this order; all share one global scope)
   01-core.js            state, save/load, helpers, tabs, drag-and-drop helper
   02-roster.js          roster, dated ratings, player profile, attendance helpers
@@ -32,6 +34,7 @@ js/   (loaded in this order; all share one global scope)
   18-trends.js          set-by-set tables, hitting/pass stats, season trend charts
   19-guide.js           first-use guide
   20-extended-rotation.js  7 or 8 player rotation for live matches
+  39-shell.js           page headings, phone tab bar, and which section sits first under the tabs
   99-start.js           first render (must stay last)
 ```
 
@@ -89,3 +92,11 @@ Upload the contents of this folder (including `css/` and `js/`) to the root of y
 - `videos/ex/`: a looping clip and still for each exercise, named after its key in `js/35-workout.js`.
 - `js/37-team-week.js`: This week, on the coach's Home tab.
 - `js/38-reminders.js`: calendar reminders for everyone, and notifications if you follow `accounts/REMINDERS.md`.
+
+## Version 1.6: new design
+
+Every screen now shares one look, modeled on a paper scoresheet: white pages, thin rules, large condensed numbers, and orange only for the main button and the tab you are on. All courts use the same colors as the videos. The home screen shows the next match, recent results and the team's week. Phones have a tab bar at the bottom. Saved data is unchanged.
+
+## Version 1.7: redrawn videos
+
+All 19 videos and the exercise clips are redrawn as a coach's whiteboard: marker lines, X's and O's, handwriting, and one-color athletes for the skills. Narration, timing and coaching points are the same. To update from 1.6, replace the `videos` folder, `sw.js`, `README.md` and `js/22-safety.js`.

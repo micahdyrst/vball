@@ -5,13 +5,13 @@ const dotHTML = p => p.photo ? `<span class="circ photo" data-n="${esc(p.num ?? 
 const cv = $('#cv'), ctx = cv.getContext('2d');
 let penColor = '#0f1f3d', cur = null;
 function drawCourt(){
-  ctx.fillStyle = '#f8fafd'; ctx.fillRect(0,0,720,440);
-  ctx.fillStyle = '#e9eef7'; ctx.fillRect(20,20,680,320);
-  ctx.strokeStyle = '#5b6b86'; ctx.lineWidth = 2; ctx.strokeRect(20,20,680,320);
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0,0,720,440);
+  ctx.fillStyle = '#eef2f8'; ctx.fillRect(20,20,680,320);
+  ctx.strokeStyle = '#b8c4d6'; ctx.lineWidth = 2; ctx.strokeRect(20,20,680,320);
   ctx.beginPath(); ctx.moveTo(247,20); ctx.lineTo(247,340); ctx.moveTo(473,20); ctx.lineTo(473,340); ctx.stroke();
-  ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(360,12); ctx.lineTo(360,348); ctx.stroke();
+  ctx.strokeStyle = '#0b1b3a'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(360,8); ctx.lineTo(360,352); ctx.stroke();
   ctx.strokeStyle = '#dbe3f0'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(20,360); ctx.lineTo(700,360); ctx.stroke();
-  ctx.fillStyle = '#5b6b86'; ctx.font = '14px system-ui, sans-serif'; ctx.fillText('Bench', 20, 380);
+  ctx.fillStyle = '#5b6b86'; ctx.font = '600 14px "Sofia Sans", sans-serif';
 }
 function redraw(){
   drawCourt(); ctx.lineCap = ctx.lineJoin = 'round'; ctx.lineWidth = 3;

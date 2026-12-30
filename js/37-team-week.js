@@ -17,7 +17,7 @@ const WEEK=(()=>{
     return{rows:rows.sort((a,b)=>a.wk-b.wk||a.act-b.act||a.done-b.done),top,total,any:rows.some(r=>r.act||r.done||r.ans)};}
   const nameOf=id=>{const x=LESSONS.find(l=>l.id===id)||VIDEOS.find(v=>v.id===id);return x?x.n:'';};
   function render(){
-    let h=$('#weekPanel');if(!h){h=document.createElement('div');h.id='weekPanel';h.className='panel';document.querySelector('#home .home-hero').after(h);}
+    let h=$('#weekPanel');if(!h){h=document.createElement('div');h.id='weekPanel';h.className='panel';document.querySelector('#homeTop').after(h);}
     if(!state.players.length){h.hidden=true;return;}h.hidden=false;const D=data(),quiet=D.rows.filter(r=>!r.act),on=D.rows.filter(r=>r.on),w=on.reduce((n,r)=>n+r.wk,0);
     if(!D.any){h.innerHTML=`<h2>This week</h2><p>Nothing yet. Once players sign in and use their to-do lists, you\u2019ll see who did the workout, who\u2019s behind on lessons, and which questions the team misses.</p><button type="button" class="btn alt" data-wkgo="accounts">Set up player accounts</button>`;return;}
     const show=all?D.rows:D.rows.slice(0,8);

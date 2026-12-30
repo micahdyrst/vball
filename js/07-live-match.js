@@ -9,7 +9,7 @@ const match=state.match;
 state.undoLog=state.undoLog||[];
 if(state.autoScore===undefined)state.autoScore=true;
 function matchTarget(){return match.set===Number(match.format)?15:25;}
-function currentServer(){const p=player(state.lineup[0]);return p?statPlayerLabel(p):'Position 1 · no player assigned';}
+function currentServer(){const p=player(state.lineup[0]);return p?statPlayerLabel(p):'Position 1, no player assigned';}
 const needServe=()=>match.our===0&&match.opp===0&&!match.history.length&&!match.serveChosen&&match.set===1;
 function startNewMatch(){
   Object.assign(match,{our:0,opp:0,set:1,ourSets:0,oppSets:0,results:[],history:[],ended:false,serveChosen:false,servingSide:'our'});
@@ -36,10 +36,10 @@ function renderMatch(){
   $('#oppTeamLabel').textContent=opp;
   $('#statOpponent').value=match.opponent||'';$('#statMatchDate').value=match.date||'';$('#matchFormat').value=String(match.format||5);
   $('#setsScore').textContent=`Sets ${match.ourSets} – ${match.oppSets}`;
-  $('#setStatus').textContent=`Set ${match.set} · first to ${matchTarget()}`;
+  $('#setStatus').textContent=`Set ${match.set}, first to ${matchTarget()}`;
   $('#setResults').innerHTML=match.results.map((r,i)=>`<span class="set-chip">Set ${i+1}: ${r.our}–${r.opp}</span>`).join('');
   $('#serverBanner').classList.toggle('opp',!ourServing&&!needServe()&&!match.ended);$('#serverBanner').classList.toggle('ask',needServe()||!!match.ended);$('#ourPoint').classList.toggle('pick',needServe());$('#oppPoint').classList.toggle('pick',needServe());
-  $('#serverName').textContent=match.ended?`Match saved. Tap here to start a new match.`:needServe()?`Who serves first? Tap that team's score box.`:ourServing?`Courtside serving · ${currentServer()}`:`${opp} serving`;
+  $('#serverName').textContent=match.ended?`Match saved. Tap here to start a new match.`:needServe()?`Who serves first? Tap that team's score box.`:ourServing?`Courtside serving, ${currentServer()}`:`${opp} serving`;
   $('#rotationStatus').textContent=`Rotation ${state.rot+1}`;
   $('#firstServer').value=match.servingSide;
   $('#autoScore').checked=state.autoScore!==false;
@@ -118,7 +118,7 @@ $('#undoBtn').onclick=()=>{
 };
 $('#resetMatch').onclick=()=>{if(!armReset('#resetMatch','Reset score'))return;Object.assign(match,{our:0,opp:0,set:1,ourSets:0,oppSets:0,results:[],history:[],ended:false,serveChosen:false,servingSide:$('#firstServer').value||'our'});closeEnd();state.rot=0;state.undoLog=[];if(state.activeLineupId){const saved=state.savedLineups.find(l=>l.id===state.activeLineupId);if(saved)state.lineup=[...saved.lineup];}save();renderMatch();renderStats();renderLineup();};
 $('#resetStats').onclick=()=>{if(!armReset('#resetStats','Reset stats'))return;state.stats={};state.history=[];state.errorEvents=[];state.undoLog=[];selPlayer=null;pendingAction=null;save();renderStats();};
-$('#statOpponent').addEventListener('input',e=>{match.opponent=e.target.value;save();$('#oppTeamLabel').textContent=match.opponent||'Opponent';if(!needServe())$('#serverName').textContent=match.servingSide==='our'?`Courtside serving · ${currentServer()}`:`${match.opponent||'Opponent'} serving`;});
+$('#statOpponent').addEventListener('input',e=>{match.opponent=e.target.value;save();$('#oppTeamLabel').textContent=match.opponent||'Opponent';if(!needServe())$('#serverName').textContent=match.servingSide==='our'?`Courtside serving, ${currentServer()}`:`${match.opponent||'Opponent'} serving`;});
 $('#statMatchDate').addEventListener('change',e=>{match.date=e.target.value;save();});
 $('#matchFormat').addEventListener('change',e=>{match.format=+e.target.value;save();renderMatch();});
 $('#autoScore').onchange=e=>{state.autoScore=e.target.checked;save();};
@@ -178,10 +178,10 @@ function renderStats(){
     const edit='';
     if(!p)return `<div class="pm-slot"><div class="ms-tile ms-empty" data-lpos="${pos}"><small class="pos">Position ${pos+1}</small><span>Empty</span><span class="ms-st">Drag a player here</span></div>${edit}</div>`;
     const srv=pos===0&&ourServing&&!needServe();
-    return `<div class="pm-slot"><button type="button" class="ms-tile ${selPlayer===p.id?'sel':''} ${srv?'srv':''}" data-lpos="${pos}" data-stat-player="${p.id}" aria-pressed="${selPlayer===p.id}"><small class="pos">Pos ${pos+1}${srv?' · serve':''}</small>${dotHTML(p)}<span class="ms-st"><span class="ms-role">${POS_ABBR[p.pos]||''}</span> · ${tileStats(p.id)}</span></button>${edit}</div>`;
+    return `<div class="pm-slot"><button type="button" class="ms-tile ${selPlayer===p.id?'sel':''} ${srv?'srv':''}" data-lpos="${pos}" data-stat-player="${p.id}" aria-pressed="${selPlayer===p.id}"><small class="pos">Pos ${pos+1}${srv?', serve':''}</small>${dotHTML(p)}<span class="ms-st"><span class="ms-role">${POS_ABBR[p.pos]||''}</span> ${tileStats(p.id)}</span></button>${edit}</div>`;
   }).join('');
   const chips=bench.map(p=>`<button type="button" class="ms-chip ${selPlayer===p.id?'sel':''}" data-lbench="${p.id}" data-stat-player="${p.id}">${esc(statPlayerLabel(p))}</button>`).join('');
-  const benchRow=`<div class="bench-area">${benchOpen&&bench.length?`<div class="bench-list">${chips}</div>`:''}<button type="button" class="bench-btn" data-bench-toggle aria-expanded="${benchOpen&&bench.length>0}" title="Show or hide the bench players">${BENCH_SVG}<span>Bench · ${bench.length}${typeof nextInLabel==='function'?nextInLabel():''}</span></button></div>`;
+  const benchRow=`<div class="bench-area">${benchOpen&&bench.length?`<div class="bench-list">${chips}</div>`:''}<button type="button" class="bench-btn" data-bench-toggle aria-expanded="${benchOpen&&bench.length>0}" title="Show or hide the bench players">${BENCH_SVG}<span>Bench, ${bench.length}${typeof nextInLabel==='function'?nextInLabel():''}</span></button></div>`;
   const net=`<div class="vb-vnet" data-net tabindex="0" role="slider" aria-label="Net. Drag it to the other side of the court to switch sides" title="Drag the net to the other side to switch sides"><span>&#9664; NET &#9654;</span></div>`;
   const halfHTML=`<div class="vb-half"><div class="vb-grid">${tiles}</div></div>`;
   playerEl.innerHTML=`<div class="vb-floor">${netLeft?net+halfHTML:halfHTML+net}</div>${benchRow}`;
@@ -194,7 +194,7 @@ function renderStats(){
   const ew=$('#errorWorkflow');ew.hidden=!(pendingAction==='error'&&selP);
   ew.innerHTML=ew.hidden?'':Object.keys(ERROR_TYPES).map(c=>`<div class="ms-errrow"><span class="ms-errlabel">${c}</span>${ERROR_TYPES[c].map(t=>`<button type="button" class="ms-chip" data-error-cat="${c}" data-error-type="${esc(t)}">${esc(t)}</button>`).join('')}</div>`).join('')+'<button type="button" class="ms-chip" id="errCancel">Cancel</button>';
   const last=state.history[state.history.length-1];
-  $('#lastStatEvent').textContent=last?`Last: ${statPlayerLabel(player(last[0])||{name:'Unknown'})} · ${last[1]==='error'?(last[2]+' error · '+last[3]):(STAT_KEYS.find(k=>k[0]===last[1])?.[1]||'Stat')}`:'No stats recorded yet.';
+  $('#lastStatEvent').textContent=last?`Last: ${statPlayerLabel(player(last[0])||{name:'Unknown'})}, ${last[1]==='error'?(last[2]+' error, '+last[3]):(STAT_KEYS.find(k=>k[0]===last[1])?.[1]||'Stat')}`:'No stats recorded yet.';
   {const boxList=state.players.map(p=>({id:p.id,name:p.name,num:p.num,pos:p.pos,stats:state.stats[p.id]||{},errors:(state.errorEvents||[]).filter(ev=>ev.playerId===p.id)}));$('#statTotals').innerHTML=costHTML(boxList,sumPts(match.results,'our')+match.our,sumPts(match.results,'opp')+match.opp)+playersHTML(boxList);}
   renderErrorSummary();renderMatch();
 }

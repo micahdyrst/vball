@@ -140,7 +140,7 @@ function pmRender(){
   const slot=(t,ids,pos)=>{
     const id=ids[pos],srv=pos===0&&q.serve===t&&!pmNeed();
     if(!id)return `<div class="pm-slot"><div class="ms-tile ms-empty" data-pm="empty" data-t="${t}" data-pos="${pos}"><small class="pos">Pos ${pos+1}</small><span>Empty</span></div></div>`;
-    return `<div class="pm-slot"><button type="button" class="ms-tile ${q.sel===id?'sel':''} ${srv?'srv':''}" data-pm="pl" data-t="${t}" data-id="${id}"><small class="pos">Pos ${pos+1}${srv?' · serve':''}</small>${dotHTML(player(id))}<span class="ms-st">${pmTile(id)}</span></button></div>`;
+    return `<div class="pm-slot"><button type="button" class="ms-tile ${q.sel===id?'sel':''} ${srv?'srv':''}" data-pm="pl" data-t="${t}" data-id="${id}"><small class="pos">Pos ${pos+1}${srv?', serve':''}</small>${dotHTML(player(id))}<span class="ms-st">${pmTile(id)}</span></button></div>`;
   };
   const LO=[4,3,5,2,0,1],RO=[1,0,2,5,3,4];
   const half=t=>{
@@ -150,7 +150,7 @@ function pmRender(){
   const need=pmNeed();
   const sb=(t,right)=>`<button type="button" class="pm-box ${right?'right':''} ${need?'pick':''}" data-pm="pt" data-t="${t}" aria-label="${esc(q.names[t])}: ${q.score[t]}. Tap to ${need?'choose as first server':'add a point'}"><span class="pm-sbn"><b>${esc(q.names[t])}</b><small>${q.serve===t&&!need?'&#9679; serving':'&nbsp;'}</small></span><strong class="pm-pts">${q.score[t]}</strong></button>`;
   const who=q.sel&&player(q.sel);
-  el.innerHTML=`<div class="pm-fit"><div class="pm-score">${sb(0,false)}<div class="pm-mid">${need?'<b class="pm-ask">Who serves first? Tap that team&rsquo;s score box.</b>':''}<span>Set ${q.set} · first to ${q.target}</span><b>Sets ${q.sets[0]} – ${q.sets[1]}</b>${q.res.length?`<span>${q.res.map((r,i)=>`S${i+1} ${r[0]}–${r[1]}`).join(' · ')}</span>`:''}<div class="pm-btns"><button class="btn alt" type="button" data-pm="undo">Undo</button><button class="btn alt" type="button" data-pm="box">Box score</button><button class="btn ${pmEnd?'del':''}" type="button" data-pm="end">${pmEnd?'Tap again to end and save':'End match'}</button></div></div>${sb(1,true)}</div>
+  el.innerHTML=`<div class="pm-fit"><div class="pm-score">${sb(0,false)}<div class="pm-mid">${need?'<b class="pm-ask">Who serves first? Tap that team&rsquo;s score box.</b>':''}<span>Set ${q.set}, first to ${q.target}</span><b>Sets ${q.sets[0]} – ${q.sets[1]}</b>${q.res.length?`<span>${q.res.map((r,i)=>`S${i+1} ${r[0]}–${r[1]}`).join(', ')}</span>`:''}<div class="pm-btns"><button class="btn alt" type="button" data-pm="undo">Undo</button><button class="btn alt" type="button" data-pm="box">Box score</button><button class="btn ${pmEnd?'del':''}" type="button" data-pm="end">${pmEnd?'Tap again to end and save':'End match'}</button></div></div>${sb(1,true)}</div>
   <div class="vb-court vb-h"><div class="vb-floor">${half(0)}<div class="vb-vnet"><span>NET</span></div>${half(1)}</div></div>
   <div class="pm-actbar"><p class="ms-prompt" role="status">${need?'Choose the serving team first.':who?'Selected '+esc(statPlayerLabel(who))+'. What happened?':q.act?'Now tap the player.':'Tap a player, then what happened.'}</p><div class="ms-actions">${PMA.map(([k,l])=>`<button type="button" class="ms-act ${k==='error'?'err':''} ${q.act===k?'on':''}" data-pm="act" data-k="${k}">${l}</button>`).join('')}</div></div></div>${q.edit&&player(q.edit)?`<div class="pm-modal" data-pm="editx">${pmEditHTML(pmTeam(q.edit))}</div>`:''}${pmErrModal()}${q.box?pmBoxModal():''}`;
 }

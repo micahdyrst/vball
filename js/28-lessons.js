@@ -4,7 +4,7 @@
    (position numbers or job codes), lab 'zone' to show numbers, draw(board, pos) for arrows and areas.
    why is the one idea to remember. Questions tagged with the lesson id (see 29-quiz.js) check it at the end. */
 const LESSONS = (() => {
-const D=VB.D,G='#13804e',R='#c62828',N='#0b1b3a',W='#ffffff';
+const D=VB.D,G='#13804e',R='#c62828',N='#0b1b3a',W='#d9500a';
 const all=(...f)=>(b,p)=>f.map(x=>x(b,p)).join('');
 return [
 {g:'The basics',id:'court',n:'The court and six positions',m:3,why:'Position numbers are a shared language. When a coach says \u201cserve 5\u201d or \u201cyou\u2019re in 2\u201d, everyone knows the exact spot.',s:[

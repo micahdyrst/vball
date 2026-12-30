@@ -19,7 +19,7 @@ function teamDetailLine(players){
   const st={}, errs=[]; players.forEach(p=>{ Object.entries(p.stats||p.s||{}).forEach(([k,v])=>st[k]=(st[k]||0)+v); (p.errors||[]).forEach(e=>errs.push(e)); });
   if(!((st.att||0)+(st.srv||0)+(st.r3||0)+(st.r2||0)+(st.r1||0)+(st.r0||0))) return '';
   const a=advancedStats(st,errs);
-  return `<p class="cost-top"><b>Team detail:</b> hitting ${fmtHit(a.hit)} · pass average ${a.avg===null?'\u2014':a.avg.toFixed(2)} · good passes ${fmtPct(a.good)} · serves in ${fmtPct(a.inPct)}</p>`;
+  return `<p class="cost-top"><b>Team detail:</b> hitting ${fmtHit(a.hit)}, pass average ${a.avg===null?'\u2014':a.avg.toFixed(2)}, good passes ${fmtPct(a.good)}, serves in ${fmtPct(a.inPct)}</p>`;
 }
 { const _costHTML=costHTML; costHTML=function(p,f,a){ return _costHTML(p,f,a)+teamDetailLine(p); }; }
 

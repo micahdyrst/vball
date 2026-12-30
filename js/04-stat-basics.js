@@ -16,7 +16,7 @@ function renderErrorSummary(){
   const rows=state.players.map(p=>{
     const events=(state.errorEvents||[]).filter(ev=>ev.playerId===p.id);
     const detail=events.length?events.map(ev=>`${ev.category}: ${ev.type}`).reduce((acc,x)=>{acc[x]=(acc[x]||0)+1;return acc;},{}):{};
-    const text=Object.entries(detail).map(([label,n])=>`${label}${n>1?' ×'+n:''}`).join(' · ');
+    const text=Object.entries(detail).map(([label,n])=>`${label}${n>1?' ×'+n:''}`).join(', ');
     return `<tr><td>${esc(statPlayerLabel(p))}</td><td>${events.length}</td><td>${text?esc(text):'<span class="empty">—</span>'}</td></tr>`;
   });
   $('#errorSummary').innerHTML=rows.length?`<div class="totals-scroll"><table><tr><th>Player</th><th>Errors</th><th>Error details</th></tr>${rows.join('')}</table></div>`:'<p class="empty">No players on the roster.</p>';
