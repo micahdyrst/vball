@@ -3,7 +3,7 @@ let scoutSel = null;
 function renderScout(){
   const el=$('#scoutChips'); if(!el) return;
   const nums=Object.keys(match.scout||{}).sort((a,b)=>a-b);
-  el.innerHTML=nums.map(n=>{const s=match.scout[n];return `<button type="button" class="ms-chip ${scoutSel===n?'sel':''}" data-sn="${n}">#${n} · ${s.kill||0}K ${s.ace||0}A ${s.block||0}B ${s.error||0}E</button>`;}).join('')||'<span class="empty">No opponent numbers added yet.</span>';
+  el.innerHTML=nums.map(n=>{const s=match.scout[n];return `<button type="button" class="ms-chip ${scoutSel===n?'sel':''}" data-sn="${n}">#${n}, ${s.kill||0}K ${s.ace||0}A ${s.block||0}B ${s.error||0}E</button>`;}).join('')||'<span class="empty">No opponent numbers added yet.</span>';
   $('#scoutActions').innerHTML=[['kill','Kill'],['ace','Ace'],['block','Block'],['error','Error']].map(([k,l])=>`<button type="button" class="ms-act ${k==='error'?'err':''}" data-scout-act="${k}">${l}</button>`).join('');
   $('#scoutHint').textContent=scoutSel?`Selected #${scoutSel}. Tap what they did.`:'Tap a number first.';
 }

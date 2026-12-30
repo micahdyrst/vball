@@ -16,7 +16,7 @@ function renderRecs(){
   const names=l=>l.slice(0,4).map(p=>esc(p.name)).join(', ')+(l.length>4?` +${l.length-4}`:'');
   el.innerHTML=sum.slice(0,2).map(x=>{
     const drills=visibleDrills().filter(d=>x.skill.categories.includes(d[1])).sort((a,b)=>(usage[a[0]]||0)-(usage[b[0]]||0)).slice(0,4);
-    return `<div class="rec"><div><b>${x.skill.name}</b> \u00b7 team average ${x.avg.toFixed(1)} / 10 (${x.n} rated)${x.low.length?` \u00b7 <span class="down">${x.low.length} below ${state.weakBelow||6}</span>: ${names(x.low)}`:''}${x.unrated.length?` \u00b7 <span class="empty">${x.unrated.length} not evaluated yet</span>`:''}</div><div class="rec-drills">${drills.map(d=>{const i=DRILLS.indexOf(d);return `<button type="button" class="rec-drill" data-rec="${i}">${esc(d[0])}<small>${esc(d[2])}</small></button>`;}).join('')||'<span class="empty">No drills for this skill in your library.</span>'}</div></div>`;
+    return `<div class="rec"><div><b>${x.skill.name}</b>, team average ${x.avg.toFixed(1)} / 10 (${x.n} rated)${x.low.length?`, <span class="down">${x.low.length} below ${state.weakBelow||6}</span>: ${names(x.low)}`:''}${x.unrated.length?`, <span class="empty">${x.unrated.length} not evaluated yet</span>`:''}</div><div class="rec-drills">${drills.map(d=>{const i=DRILLS.indexOf(d);return `<button type="button" class="rec-drill" data-rec="${i}">${esc(d[0])}<small>${esc(d[2])}</small></button>`;}).join('')||'<span class="empty">No drills for this skill in your library.</span>'}</div></div>`;
   }).join('');
 }
 { const _rd=renderDrills; renderDrills=function(){ _rd(); renderRecs(); }; }
@@ -39,14 +39,14 @@ function planEffect(plan){
     });
     if(diffs.length>=2){const m=diffs.reduce((x,y)=>x+y,0)/diffs.length;out.push(`${skill.name} ${m>=0?'+':''}${m.toFixed(1)} (${diffs.length} players)`);}
   });
-  return out.length?`<p class="empty">Ratings since this practice: ${out.join(' \u00b7 ')}</p>`:'';
+  return out.length?`<p class="empty">Ratings since this practice: ${out.join(', ')}</p>`:'';
 }
 function renderPractice(){
   pmRender();
   if(typeof renderCalendar==='function')renderCalendar();
   $('#savedPractice').innerHTML=state.practicePlans.length?state.practicePlans.map((plan,i)=>({plan,i})).reverse().map(({plan,i})=>{
     const att=plan.att,pres=att?state.players.filter(p=>!att.absent.includes(p.id)).length:0,tot=plan.drills.reduce((n,x)=>n+planMin(plan,x),0);
-    return `<div class="practice-entry"><b>${esc(plan.date||'Date not set')} \u00b7 ${esc(plan.focus)}</b><p class="empty">${plan.duration} minutes${plan.drills.length?` \u00b7 ${plan.drills.length} drills \u00b7 planned ${tot} min`:''}</p>${plan.drills.length?`<p>${plan.drills.map(n=>esc(n)+' ('+planMin(plan,n)+' min)').join(', ')}</p>`:''}${plan.notes?`<p>${esc(plan.notes)}</p>`:''}${planEffect(plan)}<button type="button" class="btn alt tpl-btn" data-tpl="${i}">Use as template</button><details class="att"><summary>${att?`Attendance: ${pres} of ${state.players.length} present`:'Take attendance'}</summary><div class="att-list">${state.players.map(p=>`<label><input type="checkbox" data-attp="${p.id}" ${att&&att.absent.includes(p.id)?'':'checked'}> ${esc((p.num!=null?'#'+p.num+' ':'')+p.name)}</label>`).join('')||'<span class="empty">No players yet.</span>'}</div><button type="button" class="btn alt" data-attsave="${i}">Save attendance</button></details></div>`;
+    return `<div class="practice-entry"><b>${plan.date?niceDate(plan.date):'Date not set'}, ${esc((plan.focus||'').toLowerCase())}</b><p class="empty">${plan.duration} minutes${plan.drills.length?`, ${plan.drills.length} drills, planned ${tot} min`:''}</p>${plan.drills.length?`<p>${plan.drills.map(n=>esc(n)+' ('+planMin(plan,n)+' min)').join(', ')}</p>`:''}${plan.notes?`<p>${esc(plan.notes)}</p>`:''}${planEffect(plan)}<button type="button" class="btn alt tpl-btn" data-tpl="${i}">Use as template</button><details class="att"><summary>${att?`Attendance: ${pres} of ${state.players.length} present`:'Take attendance'}</summary><div class="att-list">${state.players.map(p=>`<label><input type="checkbox" data-attp="${p.id}" ${att&&att.absent.includes(p.id)?'':'checked'}> ${esc((p.num!=null?'#'+p.num+' ':'')+p.name)}</label>`).join('')||'<span class="empty">No players yet.</span>'}</div><button type="button" class="btn alt" data-attsave="${i}">Save attendance</button></details></div>`;
   }).join(''):'<p class="empty">No saved practices yet.</p>';
 }
 $('#savedPractice').addEventListener('click',e=>{

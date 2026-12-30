@@ -29,7 +29,7 @@ function extendedBack(){
 function nextInLabel(){
   if(!rotExtended()) return '';
   const id=cleanQueue()[0], p=id&&player(id);
-  return p?` \u00b7 next in ${p.num!=null?'#'+p.num+' ':''}${esc(p.name)}`:'';
+  return p?`, next in ${p.num!=null?'#'+p.num+' ':''}${esc(p.name)}`:'';
 }
 const _rotateTeam2 = rotateTeam;
 rotateTeam = function(){ if(!rotExtended()){ _rotateTeam2(); return; } extendedStep(); applyLibero(); };

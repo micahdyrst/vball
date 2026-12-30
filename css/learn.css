@@ -17,7 +17,7 @@ svg.lc{display:block;width:100%;max-width:620px;margin:0 auto;border-radius:12px
 .lc .cc{fill:#fff;stroke:#0b1b3a;stroke-width:.7}.lc .bk .cc{fill:#0b1b3a}.lc .lb .cc{fill:#c62828;stroke:#fff}
 .lc text{font-family:var(--font);pointer-events:none}
 .lc .rl{text-anchor:middle;font-size:5.2px;font-weight:800;fill:#0b1b3a}.lc .bk .rl,.lc .lb .rl{fill:#fff}
-.lc .nm{text-anchor:middle;font-size:3.9px;font-weight:700;fill:#0b1b3a;paint-order:stroke;stroke:#f0ae63;stroke-width:1.2px;stroke-linejoin:round}
+.lc .nm{text-anchor:middle;font-size:3.9px;font-weight:700;fill:#0b1b3a;paint-order:stroke;stroke:#eef2f8;stroke-width:1.2px;stroke-linejoin:round}
 .lc .rg,.lc .dm{fill:none;stroke:none}.lc .me .rg,.lc .tk:focus-visible .rg{stroke:#e8590c;stroke-width:2}
 .lc .sv .dm{fill:#e8590c}.lc .sv .nm{fill:#fff;stroke:none;text-anchor:end;transform:translate(-12.5px,-9.4px)}
 .lc .dim{opacity:.32}.lc.tapme{cursor:pointer}

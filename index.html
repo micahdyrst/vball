@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Courtside</title>
-<meta name="theme-color" content="#e8590c">
+<meta name="theme-color" content="#0b1b3a">
 <meta name="apple-mobile-web-app-title" content="Courtside">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="css/icons.css">
 <link rel="stylesheet" href="css/theme.css">
 <link rel="stylesheet" href="css/learn.css">
+<link rel="stylesheet" href="css/design.css">
 </head>
 <body>
 <aside>
@@ -39,28 +40,23 @@
     <button data-t="rotations">Rotations</button>
     <button data-t="quiz">Quiz</button>
     <p class="navhead">Game day</p>
-    <button data-t="gameday">Game-day</button>
+    <button data-t="gameday">Game day</button>
     <button data-t="stats">Match stats</button>
     <p class="navhead">Review</p>
-    <button data-t="analytics">Season analytics</button>
+    <button data-t="analytics">Season</button>
     <p class="navhead acct">Account</p>
     <button data-t="account" class="acct">Account</button>
   </nav>
-  <button class="guide-btn" id="openGuide" type="button">? How Courtside works</button>
+  <button class="guide-btn" id="openGuide" type="button">How Courtside works</button>
 </aside>
 <main>
 
 <section id="home">
-  <div class="home-hero"><p class="eyebrow">COACH DASHBOARD</p><h2>Ready for the next rep?</h2><p>Your team, training and match-day essentials in one place.</p><div class="home-actions"><button class="btn" type="button" data-go="gameday">Prepare for game day</button><button class="btn alt" type="button" data-go="practice">Build a practice</button><button class="btn alt" type="button" data-go="lessons">Teach rotations</button></div></div>
-  <div class="home-grid">
-    <div class="home-tile"><small>ROSTER</small><strong id="homePlayers">0</strong><span class="empty">Players on your team</span></div>
-    <div class="home-tile"><small>SEASON</small><strong id="homeRecord">0–0</strong><span class="empty">Wins and losses</span></div>
-    <div class="home-tile"><small>DRILL LIBRARY</small><strong id="homeDrills">0</strong><span class="empty">Available drills</span></div>
-    <div class="home-tile"><small>FAVORITES</small><strong id="homeFavorites">0</strong><span class="empty">Saved go-to drills</span></div>
+  <div class="home-two" id="homeTop">
+    <div class="panel"><h2>Next match</h2><div id="homeGame"></div></div>
+    <div class="panel"><h2>Recent results</h2><div id="homeRecent" class="hm-res"></div></div>
   </div>
-  <div class="panel" style="margin-top:22px"><h2>Quick access</h2><div class="home-actions"><button class="home-action" data-go="roster"><b>Team roster</b><span>Players and development</span></button><button class="home-action" data-go="drills"><b>Drill library</b><span>Find, save or create drills</span></button><button class="home-action" data-go="lineup"><b>Starting lineup</b><span>Set your six and rotations</span></button><button class="home-action" data-go="stats"><b>Live match stats</b><span>Track points and player actions</span></button></div></div>
-  <div class="panel"><h2>Needs evaluation</h2><div id="homeEval"></div><button class="btn alt" type="button" data-go="drills" style="margin-top:12px">Rate players in Drills</button></div>
-  <div class="panel"><h2>Upcoming game</h2><div id="homeGame" class="game-summary"></div><button class="btn alt" type="button" data-go="gameday" style="margin-top:12px">View game-day hub</button></div>
+  <div class="panel"><h2>Due for an evaluation</h2><div id="homeEval"></div><button class="btn alt" type="button" data-go="drills" style="margin-top:16px">Rate players in Drills</button></div>
 </section>
 
 <section id="roster">
@@ -97,8 +93,8 @@
   </div>
   <div class="panel"><h2>Roster</h2><p class="empty roster-hint">Select a player to view their drill history and skill averages.</p><div id="rosterList"></div></div>
   <div class="panel player-profile-panel" id="playerProfile" hidden aria-live="polite">
-    <div class="profile-heading"><div class="ph-who"><span id="profileAvatar"></span><div><p class="eyebrow">PLAYER DEVELOPMENT</p><h2 id="profileName">Player profile</h2><p class="empty" id="profileMeta"></p></div></div><button type="button" class="btn alt" id="closePlayerProfile">Close</button></div>
-    <h3 class="profile-subheading">Ability profile</h3><div class="ability-layout"><svg id="profileAbilityChart" class="ability-chart" viewBox="0 0 260 240" role="img" aria-label="Radar chart showing player ability levels across five volleyball skills"></svg><div id="profileAbilityLegend" class="ability-legend"></div></div><h3 class="profile-subheading">Skill averages</h3><div id="profileSkills" class="profile-skills"></div>
+    <div class="profile-heading"><div class="ph-who"><span id="profileAvatar"></span><div><p class="eyebrow"></p><h2 id="profileName">Player profile</h2><p class="empty" id="profileMeta"></p></div></div><button type="button" class="btn alt" id="closePlayerProfile">Back to roster</button></div>
+    <h3 class="profile-subheading">Skill averages</h3><div class="ability-layout"><svg id="profileAbilityChart" class="ability-chart" viewBox="-20 0 300 240" role="img" aria-label="Radar chart showing player ability levels across five volleyball skills"></svg><div id="profileAbilityLegend" class="ability-legend" hidden></div><div id="profileSkills" class="profile-skills"></div></div>
     <h3 class="profile-subheading">Progress over time</h3><div id="profileProgress" class="profile-progress"></div>
     <h3 class="profile-subheading">Completed drills</h3><div id="profileDrills" class="profile-drills"></div>
   </div>
@@ -231,38 +227,38 @@
 <section id="gameday" hidden>
   <div class="game-hero"><div><p class="eyebrow">MATCH CENTER</p><h2 id="gameHeroTitle">Game-day hub</h2><p id="gameHeroSub">Set the match details, confirm your six, then start tracking.</p></div><button class="btn" id="goStats">Start live match</button></div>
   <div class="panel"><h2>Season schedule</h2>
-    <div class="row"><label>Date<input id="schDate" type="date"></label><label>Opponent<input id="schOpp" placeholder="Opponent"></label><label>Location<input id="schLoc" placeholder="Gym or address"></label><button class="btn" id="schAdd" type="button">Add game</button></div>
+    <div class="row"><label>Date<input id="schDate" type="date"></label><label>Opponent<input id="schOpp" placeholder="Opponent"></label><label>Location<input id="schLoc" placeholder="Gym or address"></label><button class="btn" id="schAdd" type="button">Add match</button></div>
     <div id="scheduleList" class="sch-list"></div>
   </div>
   <div class="panel"><h2>Match details</h2><div class="game-setup-grid"><label>Opponent<input id="gameOpponent" placeholder="Opponent name"></label><label>Date<input id="gameDate" type="date"></label><label>Location<input id="gameLocation" placeholder="Gym or venue"></label></div><div class="row" style="margin-top:12px"><button class="btn alt" id="saveGameInfo">Save match details</button><button class="btn alt" id="printSheet">Print game sheet</button></div></div>
-  <div class="panel"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Starting six</h2><button class="btn alt" type="button" data-go="lineup">Edit lineup</button><button class="btn alt" id="printLineupCard" type="button">Print lineup card</button></div><div id="gameStartingSix" class="game-day-six" style="margin-top:12px"></div></div>
-  <div class="panel"><h2>Match-day shortcuts</h2><div class="game-shortcuts"><button class="home-action" type="button" data-go="lineup"><b>Review lineup & rotation</b><span>Check court positions before warm-up</span></button><button class="home-action" type="button" data-go="stats"><b>Open live match stats</b><span>Score points and record player actions</span></button></div></div>
+  <div class="panel"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Starting six</h2><span class="row"><button class="btn alt" type="button" data-go="lineup">Edit lineup</button><button class="btn alt" id="printLineupCard" type="button">Print lineup card</button></span></div><div id="gameStartingSix" class="game-day-six" style="margin-top:12px"></div></div>
 </section>
 <section id="pmatch" hidden>
-  <div class="panel quick-add"><h2>Add a player</h2><p class="empty">New players go straight onto your roster and into the team pool below.</p><div class="row"><label>Name<input class="qa-name" placeholder="Player name" autocomplete="off"></label><label>Number<input class="qa-num" type="number" min="0" max="99" inputmode="numeric" style="width:90px"></label><label>Position<select class="qa-pos"></select></label><button class="btn qa-add" type="button">Add to roster</button></div><p class="qa-msg empty" role="status"></p></div>
   <div class="panel"><h2>Practice match</h2><div id="pmBody"></div></div>
+  <details class="quick-add"><summary>Add a player to the roster</summary><div class="row"><label>Name<input class="qa-name" placeholder="Player name" autocomplete="off"></label><label>Number<input class="qa-num" type="number" min="0" max="99" inputmode="numeric" style="width:90px"></label><label>Position<select class="qa-pos"></select></label><button class="btn qa-add" type="button">Add to roster</button></div><p class="qa-msg empty" role="status"></p></details>
 </section>
 <section id="practice" hidden>
-  <div class="panel quick-add"><h2>Add a player</h2><p class="empty">New players go straight onto your roster. You can also add them from the Practice match tab.</p><div class="row"><label>Name<input class="qa-name" placeholder="Player name" autocomplete="off"></label><label>Number<input class="qa-num" type="number" min="0" max="99" inputmode="numeric" style="width:90px"></label><label>Position<select class="qa-pos"></select></label><button class="btn qa-add" type="button">Add to roster</button></div><p class="qa-msg empty" role="status"></p></div>
   <div class="panel">
     <h2>Practice planner</h2>
+    <div class="plan-two"><div id="practiceCalendar" class="calendar"></div><div class="plan-form">
     <div class="row">
       <label>Date<input id="practiceDate" type="date"></label>
       <label>Duration (minutes)<input id="practiceDuration" type="number" min="15" max="240" value="90"></label>
       <label>Focus<select id="practiceFocus"><option>Ball control</option><option>Serving</option><option>Serve receive</option><option>Setting</option><option>Hitting</option><option>Blocking</option><option>Defense</option><option>Team systems</option></select></label>
     </div>
-    <div id="practiceCalendar" class="calendar"></div>
     <label style="margin-top:12px">Practice notes<textarea id="practiceNotes" rows="3" placeholder="Goals, reminders, or coaching points"></textarea></label>
     <div class="row" style="margin-top:14px"><button class="btn" id="savePractice">Save practice</button><button class="btn alt" id="clearPractice">Clear plan</button><button class="btn alt" id="copyLastPractice" type="button">Copy last practice</button></div>
     <p class="empty" id="practiceMessage" role="status"></p>
+    </div></div>
   </div>
   <div class="panel"><h2>Saved practice</h2><div id="savedPractice"></div></div>
 </section>
 <section id="analytics" hidden>
+  <div class="panel"><h2>Season overview</h2><div id="seasonOverview" class="metric-grid"></div></div>
   <div class="panel"><h2>Simulated season</h2><p class="empty">Fill the app with a practice season: 10 matches, player stats, drill ratings, and practices. Handy for trying out the analytics.</p><div class="row"><button class="btn" id="loadSim" type="button">Load simulated season</button><button class="btn alt" id="clearSim" type="button">Clear simulated season</button></div><p class="empty" id="simMsg" role="status" aria-live="polite"></p></div>
   <div class="panel"><h2>What&rsquo;s costing points</h2><div id="costPanel"></div></div>
   <div class="panel"><h2>Trends</h2><div id="trendPanel"></div></div>
-  <div class="panel"><h2>Season overview</h2><div id="seasonOverview" class="metric-grid"></div></div>
+  
   <div class="panel"><h2>Match history</h2><div id="seasonHistory"></div></div>
   <div class="panel"><h2>Player totals</h2><div id="seasonPlayerStats"></div></div>
   <div class="panel"><h2>Opponent scouting</h2><div id="scoutSeason"></div></div>
@@ -310,6 +306,7 @@
 <script src="js/36-make-the-call.js"></script>
 <script src="js/37-team-week.js"></script>
 <script src="js/38-reminders.js"></script>
+<script src="js/39-shell.js"></script>
 <script src="js/99-start.js"></script>
 </body>
 </html>

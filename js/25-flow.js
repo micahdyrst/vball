@@ -75,12 +75,12 @@ function renderNext(){
   const plannedSoon = state.practicePlans.some(p => p.date && p.date >= t && daysBetween(t, p.date) <= 3);
   let title, sub, label, act, alt = null;
   if (live){ title = 'Match in progress' + (match.opponent ? ' vs ' + match.opponent : ''); sub = `Sets ${match.ourSets}\u2013${match.oppSets}, current set ${match.our}\u2013${match.opp}`; label = 'Continue tracking'; act = () => showTab('stats'); }
-  else if (soon){ title = `Game ${ng.date === t ? 'today' : 'on ' + ng.date}${ng.opponent ? ' vs ' + ng.opponent : ''}`; sub = ng.location || 'Your lineup and match details are filled in for you.'; label = 'Start match'; act = () => startFromGame(ng); }
-  else if (unatt){ title = 'Take attendance for ' + unatt.date; sub = 'It takes a few seconds and shows up in each player\u2019s profile.'; label = 'Take attendance'; act = () => { showTab('practice'); showSub('practice','Saved practices'); }; }
+  else if (soon){ title = `Match ${ng.date === t ? 'today' : 'on ' + niceDate(ng.date)}${ng.opponent ? ' vs ' + ng.opponent : ''}`; sub = ng.location || 'Your lineup and match details are filled in for you.'; label = 'Start match'; act = () => startFromGame(ng); }
+  else if (unatt){ title = 'Take attendance for ' + niceDate(unatt.date); sub = 'It takes a few seconds and shows up in each player\u2019s profile.'; label = 'Take attendance'; act = () => { showTab('practice'); showSub('practice','Saved practices'); }; }
   else if (!plannedSoon){ title = 'Plan your next practice'; sub = typeof teamSkillSummary === 'function' && teamSkillSummary().some(x => x.n) ? 'Build one around your team\u2019s weakest skill in one tap.' : 'Pick a date and a focus.'; label = 'Plan a practice'; act = () => { showTab('practice'); showSub('practice','Plan'); }; }
-  else { title = 'You are set for now'; sub = ng ? `Next game: ${ng.date}${ng.opponent ? ' vs ' + ng.opponent : ''}.` : 'Practice is planned. Add your schedule on the Game-day tab.'; label = ng ? 'Open game day' : 'Open schedule'; act = () => { showTab('gameday'); showSub('gameday', ng ? 'Match day' : 'Schedule'); }; }
+  else { title = 'Next practice is planned'; sub = ng ? `Next match: ${niceDate(ng.date)}${ng.opponent ? ' vs ' + ng.opponent : ''}.` : 'Add your match schedule so it shows up here.'; label = ng ? 'Open game day' : 'Open schedule'; act = () => { showTab('gameday'); showSub('gameday', ng ? 'Match day' : 'Schedule'); }; }
   if (!c){ c = document.createElement('div'); c.id = 'nextCard'; c.className = 'next-card'; home.prepend(c); }
-  c.innerHTML = `<div><span class="next-kicker">What\u2019s next</span><strong>${esc(title)}</strong><span>${esc(sub)}</span></div><div class="row"><button class="btn" id="nextGo" type="button">${esc(label)}</button></div>`;
+  c.innerHTML = `<div><span class="next-kicker">What\u2019s next</span><strong>${esc(title)}</strong><span>${esc(sub)}</span></div><div class="row"><button class="btn go" id="nextGo" type="button">${esc(label)}</button></div>`;
   $('#nextGo').onclick = act;
 }
 { const _rh = renderHome; renderHome = function(){ const r = _rh.apply(this, arguments); renderNext(); return r; }; }
@@ -108,10 +108,10 @@ renderNext();
       if (!q){ out.innerHTML = '<p class="empty">Type a name, a drill, a lesson, an opponent or a date.</p>'; return; }
       const rows = [];
       state.players.filter(p => (p.name + ' ' + (p.num ?? '') + ' ' + p.pos).toLowerCase().includes(q)).slice(0,8).forEach(p => rows.push(['Player', `${p.num != null ? '#' + p.num + ' ' : ''}${p.name}`, p.pos, () => go.player(p.id)]));
-      DRILLS.filter(x => (x[0] + ' ' + x[1]).toLowerCase().includes(q)).slice(0,8).forEach(x => rows.push(['Drill', x[0], x[1] + ' \u00b7 ' + x[2], () => go.drill(x[0])]));
+      DRILLS.filter(x => (x[0] + ' ' + x[1]).toLowerCase().includes(q)).slice(0,8).forEach(x => rows.push(['Drill', x[0], x[1] + ', ' + x[2], () => go.drill(x[0])]));
       VIDEOS.filter(v => (v.n + ' ' + v.d + ' video').toLowerCase().includes(q)).forEach(v => rows.push(['Video', v.n, v.d, () => LS.open(v.id)]));
       LESSONS.filter(l => (l.n + ' ' + l.g + ' lesson').toLowerCase().includes(q)).slice(0,6).forEach(l => rows.push(['Lesson', l.n, l.g, () => LS.open(l.id)]));
-      state.seasonMatches.filter(m => ((m.opponent || '') + ' ' + (m.date || '')).toLowerCase().includes(q)).slice(0,6).forEach(m => rows.push(['Match', 'vs ' + (m.opponent || 'Opponent'), `${m.date} \u00b7 sets ${m.ourSets}\u2013${m.oppSets}`, go.match]));
+      state.seasonMatches.filter(m => ((m.opponent || '') + ' ' + (m.date || '')).toLowerCase().includes(q)).slice(0,6).forEach(m => rows.push(['Match', 'vs ' + (m.opponent || 'Opponent'), `${m.date}, sets ${m.ourSets}\u2013${m.oppSets}`, go.match]));
       state.practicePlans.filter(p => ((p.focus || '') + ' ' + (p.date || '') + ' ' + (p.notes || '')).toLowerCase().includes(q)).slice(0,6).forEach(p => rows.push(['Practice', p.focus || 'Practice', p.date || '', go.practice]));
       out.innerHTML = rows.length ? rows.map((r,i) => `<button type="button" class="search-row" data-i="${i}"><span class="search-kind">${r[0]}</span><b>${esc(r[1])}</b><small>${esc(r[2])}</small></button>`).join('') : '<p class="empty">Nothing found. Try a shorter word.</p>';
       out.querySelectorAll('.search-row').forEach(b => b.onclick = () => { const r = rows[+b.dataset.i]; close(); r[3](); });

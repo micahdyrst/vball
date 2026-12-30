@@ -21,26 +21,3 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 nav .navhead{text-transform:none;letter-spacing:0;font-size:.78rem;font-weight:600}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-/* Bold: scoreboard energy. Navy sidebar, orange for the thing you tap next */
-aside{background:linear-gradient(180deg,#0b1b3a,#13294f)}
-aside h1{color:#fff;font-size:1.5rem;font-weight:800;letter-spacing:.01em}
-aside h1::before{background:var(--accent);border-radius:3px;transform:rotate(45deg)}
-nav button{color:#c3cee6;border-radius:8px;font-weight:600}
-nav button:hover{background:rgba(255,255,255,.1);color:#fff}
-nav button[aria-current=page]{background:var(--accent);color:#fff;font-weight:700}
-nav .navhead{color:#8798bd}
-h2{font-size:1.35rem;font-weight:800;letter-spacing:.01em}
-.panel,.ms-panel,.ms-score,.drill,.match-card{border:2px solid var(--ink)}
-.ms-tile{border:2px solid var(--line)}
-.ms-tile.sel{border-color:var(--accent);box-shadow:0 0 0 3px rgba(232,89,12,.25)}
-.ms-team strong,.pm-sb strong,.ms-box strong{font-family:var(--head);font-weight:800}
-#ourScore,#setsScore{color:var(--accent)}
-button.btn{background:var(--ink);border-color:var(--ink);border-radius:8px;font-weight:700;box-shadow:0 3px 0 rgba(11,27,58,.25)}
-button.btn:hover{background:#1c3566}
-button.btn.alt{background:var(--panel);border:2px solid var(--ink);color:var(--ink)}
-button.btn.del{background:var(--panel);border:2px solid var(--red)}
-.ms-act{font-weight:700;border-radius:10px;border:2px solid var(--line);background:var(--panel)}
-.ms-act.on{background:var(--accent);border-color:var(--accent)}
-.guide-btn{border-color:rgba(255,255,255,.4);color:#dbe4f7}
-.ms-serve{background:var(--accent)}
-.ms-serve.opp{background:var(--navy)}

@@ -88,7 +88,6 @@ function renderDrills(){
   const shown=drillSkill==='Favorites'?favorites:list.filter(d=>d[1]===drillSkill);
   const heading=drillSkill==='Favorites'?'★ Favorite drills':drillSkill;
   $('#drillList').innerHTML=`<div class="group"><h2>${heading}</h2>`+(shown.length?shown.map(d=>drillCard(d,DRILLS.indexOf(d))).join(''):drillSkill==='Favorites'?'<p class="empty">No favorites yet. Select ☆ Favorite on any drill to add it here.</p>':'<p class="empty">No drills in this skill match your search.</p>')+'</div>';
-  $('#homeDrills').textContent=all.length; $('#homeFavorites').textContent=state.favoriteDrills.filter(n=>all.some(d=>d[0]===n)).length;
 }
 function toggleFavorite(idx){const name=DRILLS[idx][0];state.favoriteDrills=state.favoriteDrills.includes(name)?state.favoriteDrills.filter(x=>x!==name):[...state.favoriteDrills,name];save();renderDrills();}
 $('#drillList').addEventListener('click', e => handleDrillAction(e));

@@ -27,7 +27,7 @@ function editPhotoCell(p){
 }
 function renderRoster(){
   const el = $('#rosterList');
-  if (!state.players.length){ el.innerHTML = '<p class="empty">No players yet. Add your first player above.</p>'; $('#playerProfile').hidden = true; return; }
+  if (!state.players.length){ el.innerHTML = '<p class="empty">No players yet. Add your first player on the Add players tab.</p>'; $('#playerProfile').hidden = true; return; }
   const sorted = [...state.players].sort((a,b) => (a.num??999)-(b.num??999));
   el.innerHTML = '<table><tr><th></th><th>#</th><th>Name</th><th>Position</th><th></th></tr>' + sorted.map(p => p.id === editId
     ? `<tr><td>${editPhotoCell(p)}</td><td><input data-f="num" type="number" min="0" max="99" value="${esc(p.num ?? '')}" style="width:70px" aria-label="Number"></td>
@@ -73,12 +73,12 @@ function sparkSVG(series){
   if(series.length<2)return '';
   const w=90,h=26,pts=series.map((s,i)=>[2+i*(w-4)/(series.length-1),h-3-(s.avg-1)/9*(h-6)]);
   const last=pts[pts.length-1];
-  return `<svg viewBox="0 0 ${w} ${h}" class="spark" aria-hidden="true"><polyline points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="none" stroke="#34d399" stroke-width="2" stroke-linejoin="round"/><circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="3" fill="#34d399"/></svg>`;
+  return `<svg viewBox="0 0 ${w} ${h}" class="spark" aria-hidden="true"><polyline points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="none" stroke="#13804e" stroke-width="2" stroke-linejoin="round"/><circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="3" fill="#13804e"/></svg>`;
 }
 function ratedNote(name,pid){
   if(!(state.ratings[name]||{})[pid])return 'Not rated yet';
   const e=[...state.ratingLog].reverse().find(x=>x.d===name&&x.p===pid);
-  return e&&e.t?'rated '+e.t:'rated · date unknown';
+  return e&&e.t?'rated '+e.t:'rated, date unknown';
 }
 function attStats(pid){let n=0,present=0;state.practicePlans.forEach(pl=>{if(pl.att){n++;if(!pl.att.absent.includes(pid))present++;}});return {n,present};}
 function getPlayerDrillRecords(id){
@@ -93,9 +93,9 @@ function renderPlayerProfile(id){
   selectedRosterPlayer = id;
   const records = getPlayerDrillRecords(id);
   $('#profileAvatar').innerHTML = avatarHTML(p,'lg');
-  $('#profileName').textContent = `${p.num != null ? '#'+p.num+' · ' : ''}${p.name}`;
+  $('#profileName').textContent = `${p.num != null ? '#'+p.num+' ' : ''}${p.name}`;
   {const le=lastEval(id),att=attStats(id);
-  $('#profileMeta').textContent=[p.pos||'Player',!records.length?'Not evaluated yet':le?`Last evaluated ${le} (${daysBetween(le,todayStr())} days ago)`:'Evaluation date unknown',att.n?`Attendance ${att.present} of ${att.n} practices (${Math.round(att.present/att.n*100)}%)`:'No attendance recorded'].join(' · ');}
+  $('#profileMeta').textContent=[p.pos||'Player',!records.length?'Not evaluated yet':le?`Last evaluated ${niceDate(le)} (${daysBetween(le,todayStr())} days ago)`:'Evaluation date unknown',att.n?`Attendance ${att.present} of ${att.n} practices (${Math.round(att.present/att.n*100)}%)`:'No attendance recorded'].join('. ');}
   const chartColors = ['#e11d48','#2563eb','#059669','#d97706','#7c3aed'];
   const chartData = PROFILE_SKILLS.map((skill,i)=>{const values=records.filter(r=>skill.categories.includes(r.category)).map(r=>r.rating);return {name:skill.name,value:values.length?values.reduce((a,b)=>a+b,0)/values.length:0,count:values.length,color:chartColors[i]};});
   // Radar/spider chart: each spoke is a skill, scored from 0–10 using drill-rating averages.
@@ -106,16 +106,16 @@ function renderPlayerProfile(id){
   const axes=chartData.map((item,i)=>{const [x,y]=pointAt(10,i);return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#687080" stroke-opacity=".55" stroke-width=".8"/>`;}).join('');
   const values=chartData.map((item,i)=>pointAt(item.value,i));
   const polygon=values.filter((_,i)=>chartData[i].count).map(([x,y])=>`${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
-  const dots=values.map(([x,y],i)=>!chartData[i].count?'':`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="${chartData[i].color}" stroke="#101820" stroke-width="1"/>`).join('');
-  const labels=chartData.map((item,i)=>{const [x,y]=pointAt(10,i,99);const anchor=x<cx-12?'end':x>cx+12?'start':'middle';const dy=y<cy-55?'-2':y>cy+55?'11':'4';return `<text x="${x.toFixed(1)}" y="${(y+Number(dy)).toFixed(1)}" text-anchor="${anchor}" fill="${item.count?'#c5cad3':'#6b7280'}" font-size="9" font-weight="600">${item.name.toUpperCase()}${item.count?'':' (n/a)'}</text>`;}).join('');
-  const scaleLabels=[2,4,6,8,10].map(score=>`<text x="${cx+4}" y="${(cy-radius*score/10+3).toFixed(1)}" fill="#8c94a2" font-size="7">${score}</text>`).join('');
-  $('#profileAbilityChart').innerHTML=`${grid}${axes}<polygon points="${polygon}" fill="#34d399" fill-opacity=".24" stroke="#34d399" stroke-width="2" stroke-linejoin="round"/>${dots}${labels}${scaleLabels}`;
+  const dots=values.map(([x,y],i)=>!chartData[i].count?'':`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="#13804e"/>`).join('');
+  const labels=chartData.map((item,i)=>{const [x,y]=pointAt(10,i,99);const anchor=x<cx-12?'end':x>cx+12?'start':'middle';const dy=y<cy-55?'-2':y>cy+55?'11':'4';return `<text x="${x.toFixed(1)}" y="${(y+Number(dy)).toFixed(1)}" text-anchor="${anchor}" fill="${item.count?'#10203f':'#5a6781'}" font-size="12" font-weight="600">${item.name}</text>`;}).join('');
+  const scaleLabels=[2,4,6,8,10].map(score=>`<text x="${cx+4}" y="${(cy-radius*score/10+3).toFixed(1)}" fill="#5a6781" font-size="8">${score===10?10:''}</text>`).join('');
+  $('#profileAbilityChart').innerHTML=`${grid}${axes}<polygon points="${polygon}" fill="#13804e" fill-opacity=".24" stroke="#13804e" stroke-width="2" stroke-linejoin="round"/>${dots}${labels}${scaleLabels}`;
   $('#profileAbilityLegend').innerHTML=chartData.map(x=>`<div class="ability-key"><i class="ability-dot" style="background:${x.color}"></i><span>${x.name}</span><strong>${x.count?x.value.toFixed(1):'<small>Not evaluated</small>'}</strong></div>`).join('');
   $('#profileSkills').innerHTML = PROFILE_SKILLS.map(skill => {
     const scores = records.filter(r => skill.categories.includes(r.category)).map(r => r.rating);
     const avg = scores.length ? (scores.reduce((sum,n)=>sum+n,0)/scores.length).toFixed(1) : '—';
     const count = scores.length;
-    return `<div class="profile-skill"><span>${skill.name}</span><strong>${avg}<small>${count ? ` / 10 · ${count} ${count===1?'drill':'drills'}` : 'No ratings'}</small></strong></div>`;
+    return `<div class="profile-skill"><span>${skill.name}</span><strong>${avg}<small>${count ? ` of 10, ${count} ${count===1?'drill':'drills'}` : 'No ratings'}</small></strong></div>`;
   }).join('');
   $('#profileDrills').innerHTML = records.length
     ? records.map(r => `<div class="profile-drill"><div><strong>${esc(r.name)}</strong><small>${esc(r.category)}</small></div><strong class="profile-rating">${r.rating}/10</strong></div>`).join('')
@@ -125,7 +125,7 @@ function renderPlayerProfile(id){
     if(!rec.length)return `<div class="prog-row"><b>${skill.name}</b><span></span><span class="prog-val">—</span><span class="empty">Not evaluated yet</span></div>`;
     const cur=rec.reduce((a,r)=>a+r.rating,0)/rec.length,ser=skillSeries(id,skill),ls=lastSkillEval(id,skill);
     const delta=ser.length>1?ser[ser.length-1].avg-ser[0].avg:null;
-    return `<div class="prog-row"><b>${skill.name}</b>${sparkSVG(ser)||'<span></span>'}<span class="prog-val">${cur.toFixed(1)}</span><span>${delta===null?'<span class="empty">Need 2+ dated evaluations for a trend</span>':`<b class="${delta>=0?'up':'down'}">${delta>=0?'+':''}${delta.toFixed(1)}</b> since ${ser[0].t}`}<small> · ${rec.length} ${rec.length===1?'drill':'drills'} · ${ls?'last '+ls:'date unknown'}</small></span></div>`;
+    return `<div class="prog-row"><b>${skill.name}</b>${sparkSVG(ser)||'<span></span>'}<span class="prog-val">${cur.toFixed(1)}</span><span>${delta===null?'<span class="empty">Need 2+ dated evaluations for a trend</span>':`<b class="${delta>=0?'up':'down'}">${delta>=0?'+':''}${delta.toFixed(1)}</b> since ${niceDate(ser[0].t)}`}<small>, ${rec.length} ${rec.length===1?'drill':'drills'}, ${ls?'last '+niceDate(ls):'date unknown'}</small></span></div>`;
   }).join('');
   $('#playerProfile').hidden = false;
 }

@@ -17,7 +17,7 @@ function renderSchedule(){
   const t=todayStr(), list=sortedSchedule(), nx=nextGame();
   el.innerHTML=list.length?list.map(g=>{
     const r=g.result, chip=r?`<span class="mres ${r.winner==='Courtside'?'win':r.winner==='Draw'?'draw':'loss'}">${r.winner==='Courtside'?'W':r.winner==='Draw'?'D':'L'} ${esc(r.sets)}</span>`:(g.date&&g.date<t?'<span class="empty">no result saved</span>':(nx&&nx.id===g.id?'<span class="chip next">Next game</span>':'<span class="empty">upcoming</span>'));
-    return `<div class="sch-row ${r?'done':''}"><b>${esc(g.date||'Date TBD')}</b><span>vs ${esc(g.opponent||'TBD')}${g.location?` <small>· ${esc(g.location)}</small>`:''}</span>${chip}${r?'':`<button type="button" class="btn alt" data-sch-use="${g.id}">Start match</button>`}<button type="button" class="btn alt" data-sch-del="${g.id}" aria-label="Remove game">Remove</button></div>`;
+    return `<div class="sch-row ${r?'done':''}"><b>${g.date?esc(niceDate(g.date)):'Date not set'}</b><span>vs ${esc(g.opponent||'TBD')}${g.location?` <small>${esc(g.location)}</small>`:''}</span>${chip}${r?'':`<button type="button" class="btn alt" data-sch-use="${g.id}">Start match</button>`}<button type="button" class="btn alt" data-sch-del="${g.id}" aria-label="Remove game">Remove</button></div>`;
   }).join(''):'<p class="empty">No games scheduled. Add your season above and results fill in as you save matches.</p>';
 }
 $('#schAdd').onclick=()=>{
@@ -56,7 +56,7 @@ function renderCalendar(){
 }
 function showCalDay(k){
   const pr=state.practicePlans.filter(p=>p.date===k), gm=state.schedule.filter(g=>g.date===k);
-  $('#calDay').innerHTML=(pr.length||gm.length)?`<div class="cal-day-list"><b>${esc(k)}</b>${gm.map(g=>`<div>Game vs ${esc(g.opponent||'TBD')}${g.result?` · ${esc(g.result.sets)}`:''}</div>`).join('')}${pr.map(p=>`<div>Practice: ${esc(p.focus)} · ${p.drills.length} drills</div>`).join('')}</div>`:'';
+  $('#calDay').innerHTML=(pr.length||gm.length)?`<div class="cal-day-list"><b>${esc(k)}</b>${gm.map(g=>`<div>Match vs ${esc(g.opponent||'TBD')}${g.result?`, ${esc(g.result.sets)}`:''}</div>`).join('')}${pr.map(p=>`<div>Practice: ${esc(p.focus)}, ${p.drills.length} drills</div>`).join('')}</div>`:'';
 }
 $('#practiceCalendar').addEventListener('click',e=>{
   const n=e.target.closest('[data-cal-nav]'), d=e.target.closest('[data-cal]');
