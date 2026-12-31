@@ -1,7 +1,7 @@
 /* ---------- Game day and home ---------- */
 function renderGameDay(){
   const g = state.gameInfo || {}; $('#gameOpponent').value = g.opponent||''; $('#gameDate').value = g.date||''; $('#gameLocation').value = g.location||'';
-  $('#gameStartingSix').innerHTML = FIVE.map((n,i) => { const p = player(state.lineup[i]); return `<div class="starting-card"><span>${n}</span><b>${p ? esc(pName(p)) : 'Not set'}</b></div>`; }).join('');
+  $('#gameStartingSix').innerHTML = fiveCourt();
 }
 function renderHome(){
   const list = state.players.map(p => { if (!getPlayerDrillRecords(p.id).length) return {p,w:9999,msg:'Not evaluated yet'}; const d = lastEval(p.id); if (!d) return null; const age = daysBetween(d,todayStr()); return age > EVAL_DAYS ? {p,w:age,msg:`Last evaluated ${age} days ago`} : null; }).filter(Boolean).sort((a,b) => b.w-a.w);

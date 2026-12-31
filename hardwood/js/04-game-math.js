@@ -30,8 +30,8 @@ const HOOP = {
   is3:(x,y) => y <= 5.25 ? Math.abs(x-25) >= 19.75 : Math.hypot(x-25,y-5.25) >= 19.75,
   /* shot chart areas */
   zone(x,y){ const d = Math.hypot(x-25,y-5.25); if (HOOP.is3(x,y)) return y < 13 ? 'Corner 3' : 'Above the break 3'; if (d < 5) return 'At the rim'; if (Math.abs(x-25) <= 6 && y <= 19) return 'In the lane'; return 'Mid-range'; },
-  lines:`<g fill="none" stroke="#9fb0a8" stroke-width=".32"><rect x="19" y="0" width="12" height="19" fill="#e4ece7"/><path d="M19 19A6 6 0 0 0 31 19"/><path d="M5.250 0V5.250A19.750 19.750 0 0 0 44.750 5.250V0"/><path d="M18 7H19M18 11H19M18 14.200H19M31 7H32M31 11H32M31 14.200H32"/></g><path d="M22 4H28" stroke="#12281f" stroke-width=".5"/><circle cx="25" cy="5.250" r=".9" fill="none" stroke="#d9500a" stroke-width=".4"/>`,
-  svg:(inner,label,h = 40,cls = '') => `<svg class="hc ${cls}" viewBox="-.5 -.5 51 ${h+1}" role="img" aria-label="${esc(label)}"><rect width="50" height="${h}" fill="#f1f5f2" stroke="#9fb0a8" stroke-width=".32"/>${HOOP.lines}${inner}</svg>`
+  lines:`<g class="cl"><rect class="ck" x="19" y="0" width="12" height="19"/><path d="M19 19A6 6 0 0 0 31 19"/><path d="M5.250 0V5.250A19.750 19.750 0 0 0 44.750 5.250V0"/><path d="M18 7H19M18 11H19M18 14.200H19M31 7H32M31 11H32M31 14.200H32"/></g><path class="cb" d="M22 4H28"/><circle cx="25" cy="5.250" r=".9" fill="none" stroke="#d9500a" stroke-width=".4"/>`,
+  svg:(inner,label,h = 40,cls = '') => `<svg class="hc ${cls}" viewBox="-.5 -.5 51 ${h+1}" role="img" aria-label="${esc(label)}"><rect width="50" height="${h}" class="cf"/>${HOOP.lines}${inner}</svg>`
 };
 const shotMark = (s,o = '') => s[2] ? `<circle cx="${s[0]}" cy="${s[1]}" r=".95" fill="#15803d" stroke="#fff" stroke-width=".25" ${o}/>` : `<path d="M${s[0]-.8} ${s[1]-.8}l1.600 1.600m0-1.600l-1.600 1.600" stroke="#c62828" stroke-width=".5" stroke-linecap="round" ${o}/>`;
 const ZONES = ['At the rim','In the lane','Mid-range','Corner 3','Above the break 3'];

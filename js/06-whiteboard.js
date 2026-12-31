@@ -2,14 +2,18 @@
 const POS_ABBR = {'Outside hitter':'OH','Middle blocker':'MB','Setter':'S','Opposite':'OPP','Libero':'L','Defensive specialist':'DS'};
 const POS_COLOR = {'Outside hitter':'#2563eb','Middle blocker':'#dc2626','Setter':'#facc15','Opposite':'#facc15','Libero':'#dc2626','Defensive specialist':'#0891b2'};
 const dotHTML = p => p.photo ? `<span class="circ photo" data-n="${esc(p.num ?? '')}" style="background-color:${POS_COLOR[p.pos] || '#6b7280'};background-image:url(${p.photo});border-color:${POS_COLOR[p.pos] || '#6b7280'}" role="img" aria-label="${esc(p.name)}"></span><span class="lbl">${esc(p.name.split(' ')[0])}</span>` : `<span class="circ" style="background:${POS_COLOR[p.pos] || '#6b7280'};color:${POS_COLOR[p.pos] === '#facc15' ? '#111' : '#fff'}">${esc(p.num ?? p.name.slice(0,1))}</span><span class="lbl">${esc(p.name.split(' ')[0])}</span>`;
+/* A jersey in the team's color, with the number on the chest. The libero's is the opposite color. */
+const jersey = p => `<span class="circ jsy${p.pos === 'Libero' ? ' lib' : ''}" aria-hidden="true"><i>${esc(p.num ?? p.name.slice(0,1))}</i></span>`;
+const jerseyHTML = p => jersey(p) + `<span class="lbl">${esc(p.name.split(' ')[0])}</span>`;
+const roleHTML = p => POS_ABBR[p.pos] ? `<span class="ms-role" style="--pc:${POS_COLOR[p.pos]};--pt:${POS_COLOR[p.pos] === '#facc15' ? '#14282a' : '#fff'}">${POS_ABBR[p.pos]}</span>` : '';
 const cv = $('#cv'), ctx = cv.getContext('2d');
 let penColor = '#0f1f3d', cur = null;
 function drawCourt(){
   ctx.fillStyle = '#ffffff'; ctx.fillRect(0,0,720,440);
-  ctx.fillStyle = '#eef2f8'; ctx.fillRect(20,20,680,320);
-  ctx.strokeStyle = '#b8c4d6'; ctx.lineWidth = 2; ctx.strokeRect(20,20,680,320);
+  ctx.fillStyle = '#fbe9de'; ctx.fillRect(20,20,680,320);
+  ctx.strokeStyle = '#d9a283'; ctx.lineWidth = 2; ctx.strokeRect(20,20,680,320);
   ctx.beginPath(); ctx.moveTo(247,20); ctx.lineTo(247,340); ctx.moveTo(473,20); ctx.lineTo(473,340); ctx.stroke();
-  ctx.strokeStyle = '#0b1b3a'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(360,8); ctx.lineTo(360,352); ctx.stroke();
+  ctx.strokeStyle = '#14282a'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(360,8); ctx.lineTo(360,352); ctx.stroke();
   ctx.strokeStyle = '#dbe3f0'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(20,360); ctx.lineTo(700,360); ctx.stroke();
   ctx.fillStyle = '#5b6b86'; ctx.font = '600 14px "Sofia Sans", sans-serif';
 }

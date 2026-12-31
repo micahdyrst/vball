@@ -89,7 +89,7 @@ function pmSetupHTML(){
   const LO=[4,3,5,2,0,1],RO=[1,0,2,5,3,4];
   const tile=(t,pos)=>{
     const id=d.t[t][pos],p=id&&player(id);
-    return p?`<div class="pm-slot"><div class="ms-tile" data-sk="slot" data-st="${t}" data-spos="${pos}" data-sid="${id}"><small class="pos">Pos ${pos+1}</small>${dotHTML(p)}</div></div>`
+    return p?`<div class="pm-slot"><div class="ms-tile" data-sk="slot" data-st="${t}" data-spos="${pos}" data-sid="${id}"><small class="pos">Pos ${pos+1}</small>${jerseyHTML(p)}</div></div>`
             :`<div class="pm-slot"><div class="ms-tile ms-empty" data-nodrag data-sk="slot" data-st="${t}" data-spos="${pos}"><small class="pos">Pos ${pos+1}</small><span>Drop here</span></div></div>`;
   };
   const half=t=>`<div class="vb-half"><div class="vb-grid">${(t===0?LO:RO).map(pos=>tile(t,pos)).join('')}</div></div>`;
@@ -140,7 +140,7 @@ function pmRender(){
   const slot=(t,ids,pos)=>{
     const id=ids[pos],srv=pos===0&&q.serve===t&&!pmNeed();
     if(!id)return `<div class="pm-slot"><div class="ms-tile ms-empty" data-pm="empty" data-t="${t}" data-pos="${pos}"><small class="pos">Pos ${pos+1}</small><span>Empty</span></div></div>`;
-    return `<div class="pm-slot"><button type="button" class="ms-tile ${q.sel===id?'sel':''} ${srv?'srv':''}" data-pm="pl" data-t="${t}" data-id="${id}"><small class="pos">Pos ${pos+1}${srv?', serve':''}</small>${dotHTML(player(id))}<span class="ms-st">${pmTile(id)}</span></button></div>`;
+    return `<div class="pm-slot"><button type="button" class="ms-tile ${q.sel===id?'sel':''} ${srv?'srv':''}" data-pm="pl" data-t="${t}" data-id="${id}"><small class="pos">Pos ${pos+1}${srv?', serve':''}</small>${jerseyHTML(player(id))}<span class="ms-st">${pmTile(id)}</span></button></div>`;
   };
   const LO=[4,3,5,2,0,1],RO=[1,0,2,5,3,4];
   const half=t=>{

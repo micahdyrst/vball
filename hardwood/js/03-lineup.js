@@ -10,10 +10,15 @@ function autoFive(){
   state.lineup = state.lineup.map((id,i) => id && player(id) ? id : take(p => p.pos === FIVE[i]) || null);
   state.lineup = state.lineup.map(id => id || take(() => true) || null);
 }
+/* the starting five standing on the floor. tap: each spot is a button (Home) */
+function fiveCourt(tap){
+  return `<div class="five">${HOOP.svg('','Your starting five on the court',41,'wood')}${state.lineup.map((id,i) => { const p = player(id), [x,y] = FIVE_AT[i], T = tap ? 'button type="button"' : 'div';
+    return `<${T} class="c-p" style="left:${x*2}%;top:${(y/41*100).toFixed(1)}%" ${!tap ? '' : p ? `data-hc-p="${esc(p.id)}" aria-label="${esc(p.name)}, ${FIVE[i].toLowerCase()}"` : 'data-hc="lineup"'}>${p ? jerseyHTML(p) : `<span class="circ none"></span><span class="lbl">${POS_ABBR[FIVE[i]]}</span>`}</${tap ? 'button' : 'div'}>`; }).join('')}</div>`;
+}
 function renderLineup(){
   const ps = [...state.players].sort((a,b) => (a.num??999)-(b.num??999));
   $('#lineupHint').textContent = ps.length ? 'Choose who starts at each spot. Save as many lineups as you like and switch between them.' : 'Add players on the Roster tab first.';
-  $('#court').innerHTML = HOOP.svg(state.lineup.map((id,i) => { const p = player(id), [x,y] = FIVE_AT[i], c = POS_COLOR[FIVE[i]]; return `<g transform="translate(${x} ${y})"><circle r="3" fill="${p?c:'#fff'}" stroke="${p?'#fff':'#9fb0a8'}" stroke-width=".4" ${p?'':'stroke-dasharray="1 .7"'}/><text y="1" text-anchor="middle" font-size="2.700" font-weight="750" fill="${p?(c==='#facc15'?'#12281f':'#fff'):'#5d6f66'}">${p?esc(p.num??p.name[0]):POS_ABBR[FIVE[i]]}</text><text y="5.900" text-anchor="middle" font-size="2.200" font-weight="650" fill="#12281f">${p?esc(p.name.split(' ')[0]):''}</text></g>`; }).join(''), 'Your starting five on the court', 41);
+  $('#court').innerHTML = fiveCourt();
   $('#lineupPick').innerHTML = FIVE.map((n,i) => `<label>${n}<select data-slot="${i}"><option value="">Nobody yet</option>${ps.map(p => `<option value="${esc(p.id)}" ${p.id===state.lineup[i]?'selected':''}>${esc((p.num!=null?'#'+p.num+' ':'')+p.name)}</option>`).join('')}</select></label>`).join('') + (ps.length && state.lineup.some(x => !x) ? '<button type="button" class="btn alt" id="fillFive">Fill the empty spots for me</button>' : '');
   $('#savedLineupSelect').innerHTML = '<option value="">Current lineup (unsaved)</option>' + state.savedLineups.map(l => `<option value="${esc(l.id)}" ${l.id===state.activeLineupId?'selected':''}>${esc(l.name)}</option>`).join('');
   $('#deleteLineup').disabled = !state.activeLineupId; renderSubPlan();

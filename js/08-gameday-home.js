@@ -3,7 +3,7 @@ function renderGameDay(){
   $('#gameOpponent').value=state.gameInfo.opponent||'';$('#gameDate').value=state.gameInfo.date||'';$('#gameLocation').value=state.gameInfo.location||'';
   $('#gameHeroTitle').textContent=state.gameInfo.opponent?`Courtside vs ${state.gameInfo.opponent}`:'Game-day hub';
   $('#gameHeroSub').textContent=[state.gameInfo.date,state.gameInfo.location].filter(Boolean).join(', ')||'Set the match details, confirm your six, then start tracking.';
-  $('#gameStartingSix').innerHTML=ORDER.map(slot=>{const p=player(state.lineup[slot]);return `<div class="starting-card"><span>Position ${slot+1}</span><b>${p?esc((p.num!=null?'#'+p.num+' ':'')+p.name):'Unassigned'}</b><span>${p?esc(p.pos):'No player selected'}</span></div>`;}).join('');
+  $('#gameStartingSix').innerHTML=ORDER.map(slot=>{const p=player(state.lineup[slot]);return `<div class="starting-card">${p?jersey(p):'<span class="circ none"></span>'}<b>${p?esc(p.name.split(' ')[0]):'Empty'}</b><span>Position ${slot+1}${p?' '+roleHTML(p):''}</span></div>`;}).join('');
 }
 function renderHome(){
   {const list=state.players.map(p=>{

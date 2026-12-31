@@ -94,8 +94,8 @@ function limits(i,k,serving){const z=zone(i,k);if(serving&&z===1)return[];const 
 const X=x=>8+84*x,Y=y=>22+84*y;let nid=0;
 function board(host,H=127){
   const id='vbc'+(++nid);
-  host.innerHTML=`<svg class="lc" viewBox="0 0 100 ${H}" role="group" aria-label="Your half of the court, net at the top"><defs><clipPath id="${id}"><rect x="8" y="22" width="84" height="84"/></clipPath><marker id="${id}a" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="4.200" markerHeight="4.200" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#0b1b3a"/></marker></defs>
-  <rect width="100" height="${H}" fill="#fff"/><rect x="8" y="0" width="84" height="106" fill="#eef2f8"/><g fill="none" stroke="#b8c4d6" stroke-width=".6"><path d="M8 0V106H92V0M8 50H92"/></g><g class="u"></g><path d="M4 22H96" stroke="#0b1b3a" stroke-width="1.500"/>
+  host.innerHTML=`<svg class="lc" viewBox="0 0 100 ${H}" role="group" aria-label="Your half of the court, net at the top"><defs><clipPath id="${id}"><rect x="8" y="22" width="84" height="84"/></clipPath><marker id="${id}a" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="4.200" markerHeight="4.200" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#14282a"/></marker></defs>
+  <rect width="100" height="${H}" fill="#fff"/><rect x="8" y="0" width="84" height="106" fill="#fbe9de"/><g fill="none" stroke="#d9a283" stroke-width=".6"><path d="M8 0V106H92V0M8 50H92"/></g><g class="u"></g><path d="M4 22H96" stroke="#14282a" stroke-width="1.500"/>
   <g class="t">${ROTS.map(i=>`<g class="tk" data-i="${i}"><path class="dm" d="M0-10.500L10.500 0L0 10.500L-10.500 0Z"/><circle class="rg" r="7.900"/><circle class="cc" r="6.300"/><text class="rl" y="2"></text><text class="nm" y="10.800"></text></g>`).join('')}</g><g class="o" pointer-events="none"></g></svg>`;
   const svg=host.querySelector('svg'),tk=[...svg.querySelectorAll('.tk')];
   const api={svg,tk,id,
@@ -111,14 +111,14 @@ function board(host,H=127){
 /* drawing helpers, all in court coordinates */
 const n1=n=>(+n).toFixed(1);
 const D={
-  arrow:(b,a,c,dash)=>`<path d="M${n1(X(a[0]))} ${n1(Y(a[1]))}L${n1(X(c[0]))} ${n1(Y(c[1]))}" stroke="#0b1b3a" stroke-width="1.300" fill="none" ${dash?'stroke-dasharray="2.200 1.600"':''} marker-end="url(#${b.id}a)"/>`,
+  arrow:(b,a,c,dash)=>`<path d="M${n1(X(a[0]))} ${n1(Y(a[1]))}L${n1(X(c[0]))} ${n1(Y(c[1]))}" stroke="#14282a" stroke-width="1.300" fill="none" ${dash?'stroke-dasharray="2.200 1.600"':''} marker-end="url(#${b.id}a)"/>`,
   area:(x,y,w,h,t,c='#f26a1b')=>`<rect x="${n1(X(x))}" y="${n1(Y(y))}" width="${n1(84*w)}" height="${n1(84*h)}" rx="1.500" fill="${c}" fill-opacity=".2" stroke="${c}" stroke-width=".6"/>${t?D.text(x+w/2,y+h/2+.02,t):''}`,
-  text:(x,y,t,c='#0b1b3a',s=4.4)=>`<text x="${n1(X(x))}" y="${n1(Y(y))}" text-anchor="middle" font-size="${s}" font-weight="700" fill="${c}">${esc(t)}</text>`,
-  hitter:(x,t='Their hitter')=>`<g transform="translate(${n1(X(x))} ${n1(Y(-.13))})"><circle r="5" fill="#c62828"/><path d="M-1.800-1.800L1.800 1.800M1.800-1.800L-1.800 1.800" stroke="#fff" stroke-width="1.300" stroke-linecap="round"/></g><text x="${n1(X(x)+(x>.6?-7:7))}" y="${n1(Y(-.13)+1.5)}" font-size="4.200" font-weight="700" fill="#0b1b3a" text-anchor="${x>.6?'end':'start'}">${esc(t)}</text>`,
+  text:(x,y,t,c='#14282a',s=4.4)=>`<text x="${n1(X(x))}" y="${n1(Y(y))}" text-anchor="middle" font-size="${s}" font-weight="700" fill="${c}">${esc(t)}</text>`,
+  hitter:(x,t='Their hitter')=>`<g transform="translate(${n1(X(x))} ${n1(Y(-.13))})"><circle r="5" fill="#c62828"/><path d="M-1.800-1.800L1.800 1.800M1.800-1.800L-1.800 1.800" stroke="#fff" stroke-width="1.300" stroke-linecap="round"/></g><text x="${n1(X(x)+(x>.6?-7:7))}" y="${n1(Y(-.13)+1.5)}" font-size="4.200" font-weight="700" fill="#14282a" text-anchor="${x>.6?'end':'start'}">${esc(t)}</text>`,
   /* the part of the court a block takes away, seen from the hitter */
-  shadow:(b,hx,l,r)=>{const f=e=>{const t=8;return[hx+(e-hx)*t,-.12+.18*t];},p=[[hx,-.12],f(l),f(r)];return`<polygon clip-path="url(#${b.id})" points="${p.map(q=>n1(X(q[0]))+','+n1(Y(q[1]))).join(' ')}" fill="#0b1b3a" opacity=".3"/>`;},
-  set:(a,c)=>{const A=[X(a[0]),Y(a[1])-7],C=[X(c[0]),Y(c[1])-8.5],up=Math.max(3,Math.min(A[1],C[1])-15);return`<path d="M${n1(A[0])} ${n1(A[1])}Q${n1((A[0]+C[0])/2)} ${n1(up)} ${n1(C[0])} ${n1(C[1])}" fill="none" stroke="#0b1b3a" stroke-width="1.200" stroke-dasharray="2.400 1.600"/>`+D.ball(C[0],C[1]);},
-  ball:(x,y)=>`<circle cx="${n1(x)}" cy="${n1(y)}" r="2.400" fill="#fff" stroke="#0b1b3a" stroke-width=".8"/>`,
+  shadow:(b,hx,l,r)=>{const f=e=>{const t=8;return[hx+(e-hx)*t,-.12+.18*t];},p=[[hx,-.12],f(l),f(r)];return`<polygon clip-path="url(#${b.id})" points="${p.map(q=>n1(X(q[0]))+','+n1(Y(q[1]))).join(' ')}" fill="#14282a" opacity=".3"/>`;},
+  set:(a,c)=>{const A=[X(a[0]),Y(a[1])-7],C=[X(c[0]),Y(c[1])-8.5],up=Math.max(3,Math.min(A[1],C[1])-15);return`<path d="M${n1(A[0])} ${n1(A[1])}Q${n1((A[0]+C[0])/2)} ${n1(up)} ${n1(C[0])} ${n1(C[1])}" fill="none" stroke="#14282a" stroke-width="1.200" stroke-dasharray="2.400 1.600"/>`+D.ball(C[0],C[1]);},
+  ball:(x,y)=>`<circle cx="${n1(x)}" cy="${n1(y)}" r="2.400" fill="#fff" stroke="#14282a" stroke-width=".8"/>`,
   target:()=>`<circle cx="${n1(X(.62))}" cy="${n1(Y(.09))}" r="9.500" fill="none" stroke="#5a6781" stroke-width=".8" stroke-dasharray="2.200 1.500"/>`,
   line:(a,c,col='#c62828')=>`<path d="M${n1(X(a[0]))} ${n1(Y(a[1]))}L${n1(X(c[0]))} ${n1(Y(c[1]))}" stroke="${col}" stroke-width="1.700" stroke-dasharray="3 1.500"/>`,
   grid:()=>[[4,0,0],[3,1,0],[2,2,0],[5,0,1],[6,1,1],[1,2,1]].map(([z,c,r])=>`<rect x="${n1(X(c/3))}" y="${n1(Y(r/2))}" width="28" height="42" fill="none" stroke="#8796b3" stroke-width=".5" stroke-dasharray="1.500 1.500"/>`).join('')

@@ -171,20 +171,20 @@ function renderStats(){
   const activeIds=state.lineup.filter(id=>id&&player(id));
   const bench=state.players.filter(p=>!activeIds.includes(p.id)).sort((a,b)=>(a.num??999)-(b.num??999));
   const ourServing=match.servingSide==='our';
-  const netLeft=state.netSide==='left';
-  const ORD=netLeft?[1,0,2,5,3,4]:[4,3,5,2,0,1];
+  const netLeft=state.netEnd==='bottom';
+  const ORD=netLeft?[0,5,4,1,2,3]:[3,2,1,4,5,0];$('.live-fit').classList.toggle('flip',netLeft);
   const tiles=ORD.map(pos=>{
     const p=player(state.lineup[pos]);
     const edit='';
     if(!p)return `<div class="pm-slot"><div class="ms-tile ms-empty" data-lpos="${pos}"><small class="pos">Position ${pos+1}</small><span>Empty</span><span class="ms-st">Drag a player here</span></div>${edit}</div>`;
     const srv=pos===0&&ourServing&&!needServe();
-    return `<div class="pm-slot"><button type="button" class="ms-tile ${selPlayer===p.id?'sel':''} ${srv?'srv':''}" data-lpos="${pos}" data-stat-player="${p.id}" aria-pressed="${selPlayer===p.id}"><small class="pos">Pos ${pos+1}${srv?', serve':''}</small>${dotHTML(p)}<span class="ms-st"><span class="ms-role">${POS_ABBR[p.pos]||''}</span> ${tileStats(p.id)}</span></button>${edit}</div>`;
+    return `<div class="pm-slot"><button type="button" class="ms-tile ${selPlayer===p.id?'sel':''} ${srv?'srv':''}" data-lpos="${pos}" data-stat-player="${p.id}" aria-pressed="${selPlayer===p.id}"><small class="pos">Pos ${pos+1}${srv?', serve':''}</small>${jerseyHTML(p)}<span class="ms-st">${roleHTML(p)} ${tileStats(p.id)}</span></button>${edit}</div>`;
   }).join('');
   const chips=bench.map(p=>`<button type="button" class="ms-chip ${selPlayer===p.id?'sel':''}" data-lbench="${p.id}" data-stat-player="${p.id}">${esc(statPlayerLabel(p))}</button>`).join('');
   const benchRow=`<div class="bench-area">${benchOpen&&bench.length?`<div class="bench-list">${chips}</div>`:''}<button type="button" class="bench-btn" data-bench-toggle aria-expanded="${benchOpen&&bench.length>0}" title="Show or hide the bench players">${BENCH_SVG}<span>Bench, ${bench.length}${typeof nextInLabel==='function'?nextInLabel():''}</span></button></div>`;
-  const net=`<div class="vb-vnet" data-net tabindex="0" role="slider" aria-label="Net. Drag it to the other side of the court to switch sides" title="Drag the net to the other side to switch sides"><span>&#9664; NET &#9654;</span></div>`;
+  const net=`<div class="vb-vnet" data-net tabindex="0" role="slider" aria-label="Net. Drag it to the other end of the court to flip the view" aria-orientation="vertical" aria-valuetext="${netLeft?'Bottom':'Top'}" title="Drag the net to the other end to flip the court"><span>&#9664; NET &#9654;</span></div>`;
   const halfHTML=`<div class="vb-half"><div class="vb-grid">${tiles}</div></div>`;
-  playerEl.innerHTML=`<div class="vb-floor">${netLeft?net+halfHTML:halfHTML+net}</div>${benchRow}`;
+  playerEl.innerHTML=`<div class="vb-floor">${netLeft?halfHTML+net:net+halfHTML}</div>${benchRow}`;
   const le=liveEdit,lp=le!==null&&player(state.lineup[le]);
   const pick=(id,tag)=>`<button class="ms-chip" type="button" data-live-pick="${id}">${esc(statPlayerLabel(player(id)))}${tag}</button>`;
   $('#liveSwap').innerHTML=le===null?'':`<div class="pm-modal"><div class="ms-panel"><p class="ms-prompt">${lp?'Who plays in place of '+esc(statPlayerLabel(lp))+'?':'Who plays in position '+(le+1)+'?'}</p><div class="ms-errrow">${state.lineup.filter((id,k)=>id&&k!==le&&player(id)).map(id=>pick(id,' (swap spots)')).join('')}${bench.map(p=>pick(p.id,' (bench)')).join('')}<button class="btn alt" type="button" data-live-pick="">Cancel</button></div></div></div>`;
@@ -226,24 +226,24 @@ let netDrag=null;
 $('#statPlayers').addEventListener('pointerdown',e=>{
   const n=e.target.closest('[data-net]');if(!n)return;
   const fl=n.parentElement.getBoundingClientRect();
-  netDrag={n,fl,x0:e.clientX,w:n.offsetWidth,base:n.getBoundingClientRect().left-fl.left};
+  netDrag={n,fl,y0:e.clientY,h:n.offsetHeight,base:n.getBoundingClientRect().top-fl.top};
   if(n.setPointerCapture)try{n.setPointerCapture(e.pointerId);}catch(_){}
   e.preventDefault();
 });
 document.addEventListener('pointermove',e=>{
   const d=netDrag;if(!d)return;
-  const x=Math.max(0,Math.min(d.fl.width-d.w,d.base+(e.clientX-d.x0)));
-  d.n.style.transform=`translateX(${x-d.base}px)`;d.cx=x+d.w/2;
+  const y=Math.max(0,Math.min(d.fl.height-d.h,d.base+(e.clientY-d.y0)));
+  d.n.style.transform=`translateY(${y-d.base}px)`;d.cy=y+d.h/2;
 });
 document.addEventListener('pointerup',()=>{
   const d=netDrag;if(!d)return;netDrag=null;
-  if(d.cx!==undefined){state.netSide=d.cx<d.fl.width/2?'left':'right';save();}
+  if(d.cy!==undefined){state.netEnd=d.cy>d.fl.height/2?'bottom':'top';save();}
   renderStats();
 });
 document.addEventListener('pointercancel',()=>{if(netDrag){netDrag=null;renderStats();}});
 $('#statPlayers').addEventListener('keydown',e=>{
   if(!e.target.matches('[data-net]'))return;
-  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){state.netSide=e.key==='ArrowLeft'?'left':'right';save();renderStats();}
+  if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();state.netEnd=e.key==='ArrowDown'?'bottom':'top';save();renderStats();$('[data-net]').focus();}
 });
 dragify($('#statPlayers'),'[data-lpos],[data-lbench]',(a,b)=>b.dataset.lpos!==undefined,(a,b)=>{
   const L=state.lineup,j=+b.dataset.lpos;

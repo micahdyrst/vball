@@ -10,7 +10,8 @@ It is a separate app from the volleyball one. It uses its own storage names, off
 index.html              page markup and the list of styles and scripts
 css/                    base, features, extras, icons, theme and learn are shared styles
   design.css            the look: type, colors, page headings, phone tab bar
-  game.css              the court, live game, scrimmage, box scores, sets and quiz boards. Loaded last
+  game.css              the court, live game, scrimmage, box scores, sets and quiz boards
+  court.css             the court look: team color, jerseys, wood floors and the sea dragon. Loaded last
 js/                     loaded in number order; all share one global scope
   00-config.js          turns on accounts (empty until you fill it in)
   01-core.js            saved data, helpers, tabs, drag and drop
@@ -43,6 +44,7 @@ js/                     loaded in number order; all share one global scope
   38-reminders.js       workout reminders
   39-shell.js           page headings and phone tab bar
   40-sport.js           the menu that switches to Courtside
+  41-court-look.js      starting five on Home, and the team color
 videos/                 19 narrated videos with covers. videos/ex/ has a loop for each exercise
 accounts/               database setup and guides (SETUP.md, REMINDERS.md)
 ```
@@ -57,10 +59,10 @@ Default rules are high school: four 8-minute quarters, 4-minute overtimes, two f
 
 It is served along with Courtside, at the same address with `hardwood/` on the end. The App Store project in `../native` includes both apps.
 
-When you change any file, raise the number in `sw.js` (`hardwood-v2`) so installed copies update.
+When you change any file, raise the number in `sw.js` (`hardwood-v3`) so installed copies update.
 
 ## Accounts and reminders
 
 Both are off until you follow `accounts/SETUP.md` and `accounts/REMINDERS.md`. Never put a secret or `service_role` key in `js/00-config.js`.
 
-Narration uses the open-source Kokoro voice model (Apache 2.0). Fonts are Sofia Sans (Open Font License).
+Narration uses the open-source Kokoro voice model (Apache 2.0). Fonts are Outfit, Graduate and Sofia Sans (Open Font License).
