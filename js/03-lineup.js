@@ -4,7 +4,7 @@ const ORDER = [3,2,1,4,5,0];
 function renderLineup(){
   $('#lineupHint').textContent = state.players.length ? 'Pick a player for each position. Save named starting sixes so you can switch between formations.' : 'Add players on the Roster tab first.';
   const opts = id => '<option value="">Empty</option>' + state.players.map(p => `<option value="${p.id}" ${p.id===id?'selected':''}>${esc(p.num!=null?'#'+p.num+' ':'')}${esc(p.name)}</option>`).join('');
-  $('#court').innerHTML = ORDER.map(i => `<div class="slot ${i===0?'server':''}"><b>Position ${i+1}</b><div class="ldot">${state.lineup[i] && player(state.lineup[i]) ? dotHTML(player(state.lineup[i])) : '<span class="circ none"></span>'}</div><select data-slot="${i}" aria-label="Position ${i+1}">${opts(state.lineup[i])}</select></div>`).join('');
+  $('#court').innerHTML = ORDER.map(i => `<div class="slot ${i===0?'server':''}"><b>Position ${i+1}</b><div class="ldot">${state.lineup[i] && player(state.lineup[i]) ? jerseyHTML(player(state.lineup[i])) : '<span class="circ none"></span>'}</div><select data-slot="${i}" aria-label="Position ${i+1}">${opts(state.lineup[i])}</select></div>`).join('');
   $('#rotNum').textContent = state.rot + 1;
   const select=$('#savedLineupSelect');
   select.innerHTML='<option value="">Current lineup (unsaved)</option>'+state.savedLineups.map(l=>`<option value="${esc(l.id)}" ${l.id===state.activeLineupId?'selected':''}>${esc(l.name)}</option>`).join('');

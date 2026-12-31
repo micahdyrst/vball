@@ -12,9 +12,10 @@ css/
   base.css              layout, theme, roster, drills, original match styles
   features.css          court graphics, one-screen match layouts, practice match, analytics
   learn.css             lessons, rotations, quiz, practice runner
-  design.css            the look: type, colors, page headings, courts, phone tab bar. Loaded last
+  design.css            the look: type, colors, page headings, courts, phone tab bar
+  court.css             the court look on top of it: team color, jerseys, floors and the sea dragon. Loaded last
   extras.css            counters, play log, schedule, calendar, reports, trends, guide
-fonts/                  Sofia Sans and Sofia Sans Extra Condensed (free, Open Font License)
+fonts/                  Outfit (text), Graduate (jersey numbers) and Sofia Sans (free, Open Font License)
 js/   (loaded in this order; all share one global scope)
   01-core.js            state, save/load, helpers, tabs, drag-and-drop helper
   02-roster.js          roster, dated ratings, player profile, attendance helpers
@@ -38,6 +39,7 @@ js/   (loaded in this order; all share one global scope)
   20-extended-rotation.js  7 or 8 player rotation for live matches
   39-shell.js           page headings, phone tab bar, and which section sits first under the tabs
   40-sport.js           the menu that switches to Hardwood
+  41-court-look.js      starting six on Home, and the team color
   99-start.js           first render (must stay last)
 ```
 

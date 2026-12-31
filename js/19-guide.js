@@ -3,7 +3,7 @@ const GUIDE_ITEMS=[
   ['Start a match','Open Match stats and tap the score box of the team that serves first. Tap a score box any time after that to add a point.'],
   ['Record stats','Tap a player, then what happened (or the action, then the player). Kills, aces and blocks score for you. Errors score for the other team.'],
   ['Move players','Press and hold a player, then drag them onto another spot to swap. Tap the bench picture to see the bench, then drag a bench player onto the court.'],
-  ['Switch sides','Drag the net to the other side of the court to show which side your team is on. The server spot moves with it.'],
+  ['Flip the court','Drag the net to the other end of the court to see it from the other side. The server spot moves with it.'],
   ['Fix mistakes','Undo reverses the last action. Play log lets you fix the player on an older stat, give a hand-added point to the other team, or delete it.'],
   ['Setup options','Setup has auto libero, detailed stats for hitting % and pass ratings, and the substitution limit. Scout tracks opponent jersey numbers.'],
   ['Learn','Lessons explain where to stand and why. Rotations shows your own players in every rotation. Quiz tests the basics and brings back what each player missed.'],
