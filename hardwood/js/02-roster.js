@@ -18,6 +18,7 @@ function avatarHTML(p,size,photoOverride){
   const ph = photoOverride===undefined ? p.photo : photoOverride;
   const cls='avatar'+(size?' '+size:'');
   if (ph) return `<span class="${cls}" style="background-image:url(${ph})" role="img" aria-label="Photo of ${esc(p.name)}"></span>`;
+  if (p.pos && typeof jersey === 'function') return `<span class="${size==='lg'?'jlg':'jsm'}">${jersey(p)}</span>`;
   const col = (typeof POS_COLOR!=='undefined' && POS_COLOR[p.pos]) || '#6b7280';
   return `<span class="${cls}" style="background-color:${col};color:${col==='#facc15'?'#111':'#fff'}" aria-hidden="true">${esc((p.name||'?').trim().slice(0,1).toUpperCase())}</span>`;
 }

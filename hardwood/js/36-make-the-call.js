@@ -20,7 +20,7 @@ const CALL=(()=>{
     const opp=s.o1.map((p,i)=>s.mid?(u<.45?mix(s.o0[i],s.mid[i],ez(u/.45)):mix(s.mid[i],p,ez((u-.45)/.55))):mix(s.o0[i],p,ez(u)));
     const off=p=>[p[0]+1.9,p[1]-1.4];let ball=s.fly?mix(off(opp[s.b0]),off(opp[s.b1]),ez(u)):off(opp[s.b0]);const h=s.fly?4*u*(1-u):0,b1=opp[s.b1];
     const lane=ans?`<path d="M${f(b1[0])} ${f(b1[1])}L25 6" stroke="#e8640f" stroke-width="3" opacity="${.22*mv}"/><path d="M${f(s.d1[me][0])} ${f(s.d1[me][1])}L${f(s.o1[me][0])} ${f(s.o1[me][1])}" stroke="${INK}" stroke-width=".35" stroke-dasharray=".8 .8" opacity="${mv}"/>`:'';
-    G.svg.innerHTML=`<rect width="50" height="37" fill="#f1f5f2" stroke="#9fb0a8" stroke-width=".32"/>${HOOP.lines}${lane}${opp.map(p=>dot(p,'O','#fff',{opp:1})).join('')}${[0,1,2,3,4].filter(i=>i!==me).map(i=>dot(mix(s.d0[i],s.d1[i],mv),HB.AB[i],CO(i))).join('')}
+    G.svg.innerHTML=`<rect width="50" height="37" class="cf"/>${HOOP.lines}${lane}${opp.map(p=>dot(p,'O','#fff',{opp:1})).join('')}${[0,1,2,3,4].filter(i=>i!==me).map(i=>dot(mix(s.d0[i],s.d1[i],mv),HB.AB[i],CO(i))).join('')}
       ${ans?(ans.ok?'':HB.D.line(ans.p,s.d1[me],INK)+HB.D.x(ans.p))+dot(s.d1[me],HB.AB[me],CO(me),{ring:1}):dot(s.d0[me],HB.AB[me],CO(me),{ring:1})}
       ${G.cur&&!ans?`<g transform="translate(${G.cur[0]} ${G.cur[1]})" stroke="${INK}" stroke-width=".45" fill="none"><circle r="1.700"/><path d="M-2.700 0H-1M1 0H2.700M0-2.700V-1M0 1V2.700"/></g>`:''}
       <circle cx="${f(ball[0])}" cy="${f(ball[1])}" r="${f(1+.35*h)}" fill="#e8640f" stroke="#fff" stroke-width=".3"/>`;}
