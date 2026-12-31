@@ -94,5 +94,5 @@ function exportWhiteboard(){
     c.fillStyle=color==='#facc15'?'#111':'#fff';c.font='600 15px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText(String(p.num??p.name.slice(0,1)),x,y);
     c.fillStyle='#12281f';c.font='11px system-ui';c.fillText(p.name.split(' ')[0],x,y+29);
   });
-  const a=document.createElement('a');a.download='hardwood-whiteboard.png';a.href=out.toDataURL('image/png');a.click();
+  out.toBlob(b=>{if(b)saveFile(new File([b],'hardwood-whiteboard.png',{type:'image/png'}),'Whiteboard saved to your downloads.');},'image/png');
 }

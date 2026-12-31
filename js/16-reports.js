@@ -4,11 +4,18 @@ function toast(msg){
   setTimeout(()=>t.remove(),3200);
 }
 const PRINT_CSS='body{font:14px/1.45 -apple-system,Segoe UI,Arial,sans-serif;color:#111;margin:28px}h1{margin:0 0 2px;font-size:24px}h2{font-size:16px;margin:20px 0 6px;border-bottom:2px solid #111;padding-bottom:3px}table{border-collapse:collapse;width:100%;margin:6px 0}th,td{border:1px solid #bbb;padding:5px 8px;text-align:left}th{background:#eee}.sub{color:#555;margin:0 0 10px}.pos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pos div{border:2px solid #111;border-radius:8px;padding:12px;text-align:center}.pos small{display:block;color:#555}.pos b{font-size:22px}.sig{margin-top:36px;display:flex;gap:40px}.sig span{flex:1;border-top:1px solid #111;padding-top:4px;color:#555}@media print{body{margin:14mm}}';
+/* Prints a report from this page rather than a hidden frame, because iPads can print the wrong page or a blank one from a frame. */
 function printHTML(title,body){
-  const f=document.createElement('iframe'); f.setAttribute('aria-hidden','true'); f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';
-  document.body.appendChild(f);
-  const d=f.contentWindow.document; d.open(); d.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>${PRINT_CSS}</style></head><body>${body}</body></html>`); d.close();
-  setTimeout(()=>{ try{ f.contentWindow.focus(); f.contentWindow.print(); }catch(e){} setTimeout(()=>f.remove(),4000); },300);
+  const clear=()=>{const o=$('#printOut');if(o)o.remove();document.body.classList.remove('printing');};
+  clear();
+  const p=document.createElement('div');p.id='printOut';p.setAttribute('aria-hidden','true');document.body.appendChild(p);
+  p.attachShadow({mode:'open'}).innerHTML=`<style>h1,h2,h3{break-after:avoid}svg,tr{break-inside:avoid}${PRINT_CSS.replace(/(^|[{}])body\{/g,'$1:host{')}</style>${body}`;
+  document.body.classList.add('printing');
+  const old=document.title;document.title=title;
+  try{window.print();}catch(e){toast('This browser can\u2019t print.');}
+  setTimeout(()=>{document.title=old;},1500);
+  /* the iPad draws the pages after print() returns, so keep the report until the next tap */
+  setTimeout(()=>document.addEventListener('pointerdown',clear,{once:true,capture:true}),300);
 }
 
 /* ----- numbers shared by the report, summary and CSV ----- */
@@ -38,10 +45,15 @@ function reportButtonsHTML(m){
 
 /* ----- CSV ----- */
 function csvEsc(v){ v=String(v==null?'':v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
-function downloadFile(name,text,type){
-  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type:type||'text/csv'})); a.download=name;
-  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+/* On an iPad or phone this opens the share sheet (Files, Mail, AirDrop). On a computer it downloads. */
+async function saveFile(file,done){
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file]});return;}catch(e){if(e&&e.name==='AbortError')return;}
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);if(done)toast(done);
 }
+const downloadFile=(name,text,done)=>saveFile(new File([text],name,{type:'text/csv'}),done);
 const CSV_COLS=REPORT_COLS.concat(DETAIL_COLS);
 function csvRows(m){ return (m.playerSummary||[]).map(p=>[m.date,m.opponent,resultWord(m),`${m.ourSets}-${m.oppSets}`,p.num,p.name,p.pos||''].concat(CSV_COLS.map(([k])=>(p.stats||{})[k]||0)).concat([(p.errors||[]).map(e=>e.category+': '+e.type).join('; ')])); }
 const CSV_HEAD=['Date','Opponent','Result','Sets','Number','Player','Position'].concat(CSV_COLS.map(c=>c[1])).concat(['Error detail']);
@@ -51,7 +63,7 @@ $('#seasonHistory').addEventListener('click',e=>{
   const b=e.target.closest('[data-report]'); if(!b) return;
   const m=state.seasonMatches.find(x=>x.id===b.dataset.mid); if(!m) return;
   if(b.dataset.report==='print') printHTML(`Courtside vs ${m.opponent} ${m.date}`,matchReportBody(m));
-  else if(b.dataset.report==='csv'){ downloadFile(`courtside-${fileSafe(m.opponent)}-${m.date}.csv`,toCSV(csvRows(m))); toast('CSV saved to your downloads.'); }
+  else if(b.dataset.report==='csv'){ downloadFile(`courtside-${fileSafe(m.opponent)}-${m.date}.csv`,toCSV(csvRows(m)),'CSV saved to your downloads.'); }
   else {
     const text=shareText(m);
     if(navigator.share) navigator.share({title:`Courtside vs ${m.opponent}`,text}).catch(()=>{});
@@ -61,7 +73,7 @@ $('#seasonHistory').addEventListener('click',e=>{
 });
 $('#exportSeasonCsv').onclick=()=>{
   if(!state.seasonMatches.length){ toast('Save a match first.'); return; }
-  downloadFile(`courtside-season-${todayStr()}.csv`,toCSV(state.seasonMatches.flatMap(csvRows))); toast('Season CSV saved to your downloads.');
+  downloadFile(`courtside-season-${todayStr()}.csv`,toCSV(state.seasonMatches.flatMap(csvRows)),'Season CSV saved to your downloads.');
 };
 
 /* ----- lineup card for the referee ----- */
