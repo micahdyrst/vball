@@ -145,3 +145,8 @@ aside{isolation:isolate}aside::after{--d:url(../icons/dragon-rise.svg);z-index:-
 @media(max-width:900px){.starter-card::before{position:static;display:block;width:130px;height:136px;margin-bottom:12px}}
 @media(max-width:700px){.today-top{position:relative;isolation:isolate;overflow:hidden}#ph{isolation:isolate;overflow:hidden}#ph::before,.today-top::before{z-index:-1;right:-4px;top:4px;bottom:20px;width:215px;background:var(--navy2);opacity:.6}[data-tab=home] #ph:has(~#home.has-court)::before{bottom:-8px}aside::after{right:0;bottom:96px}.jlg .circ.jsy{width:124px;height:124px;font-size:2.6rem}.profile-heading::before{top:auto;bottom:0}}
 @media print{aside::after,#ph::before,.profile-heading::before,.c-floor::before,.game-day-six::before,.court::after{content:none}}
+
+/* drills: what to coach and when to move on */
+.dcoach{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:4px 28px;margin:12px 0 0;padding:12px 16px;background:var(--panel2);border-radius:16px;max-width:760px}.dcoach dt{font-size:.9rem;color:var(--mute)}.dcoach dd{margin:0;font-weight:600}
+.dsub{margin:18px 0 0}.dsub~.dsub{margin-top:38px}#runner .dcoach{background:var(--navy2);max-width:640px}#runner .dcoach dt{color:#fff}
+#runner .runin{grid-template-columns:minmax(0,1fr)!important;width:100%;box-sizing:border-box}#runner .runin>*{min-width:0;max-width:100%}

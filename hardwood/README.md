@@ -19,6 +19,7 @@ js/                     loaded in number order; all share one global scope
   03-lineup.js          starting five, saved lineups, minutes plan
   04-game-math.js       every stat. runGame() works out a whole game from its list of events
   05-drills.js          drill library
+  05-drills-basics.js   the five basics for each skill, with coaching cues and targets
   06-whiteboard.js      whiteboard, half or full court
   07-live-game.js       live game: score, shots, fouls, clock, subs, play log, scouting
   08-gameday-home.js    game day and home
@@ -59,10 +60,17 @@ Default rules are high school: four 8-minute quarters, 4-minute overtimes, two f
 
 It is served along with Courtside, at the same address with `hardwood/` on the end. The App Store project in `../native` includes both apps.
 
-When you change any file, raise the number in `sw.js` (`hardwood-v3`) so installed copies update.
+When you change any file, raise the number in `sw.js` (`hardwood-v4`) so installed copies update.
 
 ## Accounts and reminders
 
 Both are off until you follow `accounts/SETUP.md` and `accounts/REMINDERS.md`. Never put a secret or `service_role` key in `js/00-config.js`.
 
 Narration uses the open-source Kokoro voice model (Apache 2.0). Fonts are Outfit, Graduate and Sofia Sans (Open Font License).
+
+## Where the basics drills come from
+Adapted and reworded from these coaching sources. Some targets are our own starting points.
+- Breakthrough Basketball: shooting progression, defensive drills and Mikan variations
+- YMCA of Northwest North Carolina: youth basketball drills and practice plans
+- Youth Sports Coaching: four-phase ball handling sequence
+- Jr. NBA practice plans
