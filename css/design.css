@@ -219,3 +219,11 @@ dialog#searchBox,.search-dialog,dialog[open]:not(#runner){margin-top:12vh}
 .plan-form{margin-top:18px}.home-two>.panel{margin-bottom:8px}}
 #mystats>.panel:first-child>h2,.lrn-head>h2{display:none}#mystats td{white-space:nowrap}#homeEval>.empty{grid-column:1/-1;margin:0}.pm-modal .ms-panel.wide{overscroll-behavior:contain}
 @media(max-height:760px) and (min-width:701px){aside nav button{min-height:34px!important}}
+/* the app name opens the sport menu */
+aside h1 button{flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 8px 0 0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer}
+aside h1 svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}aside h1 [aria-expanded=true] svg{transform:rotate(180deg)}
+#sportMenu{background:#fff;border-radius:8px;padding:6px;margin:0 0 14px}
+#sportMenu a{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 8px;border-radius:5px;color:var(--ink);text-decoration:none;font-size:1rem;line-height:1.2}#sportMenu img{border-radius:8px;flex:none}#sportMenu b{display:block;font:750 1.3rem/1.1 var(--head)}
+#sportMenu [aria-current]{background:var(--sel)}#sportMenu a:hover{background:var(--hover,#eef0f3)}#sportMenu [aria-current]:hover{background:var(--sel)}
+@media(prefers-reduced-motion:reduce){aside h1 svg{transition:none}}
+.glogo{display:flex;align-items:center;justify-content:space-between}.gswap{font:600 1rem/44px var(--font);color:var(--mute)}
