@@ -135,7 +135,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),
 
 /* sea dragon: rising up the sidebar, swimming across page headers and player pages, and painted on the floor like a gym logo. Jerseys stay plain. */
 aside::after,#ph::before,.today-top::before,.profile-heading::before,.c-floor::before,.live-fit .vb-floor::before,.court::after,.game-day-six::before,.starter-card::before{content:"";position:absolute;pointer-events:none;-webkit-mask:var(--d) center/contain no-repeat;mask:var(--d) center/contain no-repeat;--d:url(../icons/dragon-swim.svg)}
-aside{isolation:isolate}aside::after{--d:url(../icons/dragon-rise.svg);z-index:-1;right:-34px;bottom:34px;width:235px;height:376px;background:var(--navy2);opacity:.62}
+aside{isolation:isolate}aside::after{--d:url(../icons/dragon-rise.svg);z-index:-1;right:2px;bottom:34px;width:226px;height:353px;background:var(--navy2);opacity:.62}
 .c-floor,.live-fit .vb-floor,.court,.game-day-six{position:relative;z-index:0}
 .c-floor::before,.live-fit .vb-floor::before,.game-day-six::before,.court::after{z-index:-1;inset:7% 3%;background:#b94f1f;opacity:.36}
 .live-fit .vb-floor::before{z-index:0}.live-fit .vb-half{z-index:1}
