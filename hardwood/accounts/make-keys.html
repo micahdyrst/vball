@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Hardwood reminder keys</title>
+<style>body{font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:#12281f;max-width:720px;margin:0 auto;padding:28px 20px 60px}h1{font-size:1.7rem}h2{font-size:1.15rem;margin:28px 0 6px}label{display:block;font-weight:650;margin:14px 0}input{display:block;width:100%;box-sizing:border-box;font:inherit;padding:11px;border:2px solid #cfdad4;border-radius:10px;margin-top:4px}button{font:inherit;font-weight:700;background:#12281f;color:#fff;border:0;border-radius:10px;padding:12px 18px;cursor:pointer}textarea{width:100%;box-sizing:border-box;height:104px;font:14px/1.4 ui-monospace,Menlo,monospace;padding:10px;border:2px solid #cfdad4;border-radius:10px;margin-bottom:8px}.note{background:#fff4e8;border:2px solid #e8590c;border-radius:10px;padding:12px 16px}[role=alert]{color:#c62828;font-weight:650}</style></head>
+<body>
+<h1>Make your reminder keys</h1>
+<p>This makes the three things you paste while following <b>REMINDERS.md</b>. Everything is made on this device and nothing is sent anywhere.</p>
+<p class="note"><b>Do this once and finish all three pastes before you close the page.</b> If you make new keys later, every player has to turn notifications on again.</p>
+<form id="f"><label>Your Supabase Project URL<input id="u" placeholder="https://abcdefgh.supabase.co" required></label>
+<label>Your Hardwood address<input id="s" placeholder="https://yourname.github.io/vball/hardwood/" required></label>
+<label>Your email, so a push service can reach you if something goes wrong<input id="e" type="email" required></label>
+<p role="alert" id="m"></p><button>Make my keys</button></form>
+<div id="o" hidden>
+<h2>1. The function's secret</h2><p>In Supabase, open Edge Functions, then Secrets. Add one named <b>HARDWOOD_PUSH</b> with this value. Keep it private.</p><textarea id="a" readonly></textarea><button type="button" data-c="a">Copy</button>
+<h2>2. The database</h2><p>Run this in the SQL Editor, after <b>reminders.sql</b>. Keep it private too.</p><textarea id="b" readonly></textarea><button type="button" data-c="b">Copy</button>
+<h2>3. The app</h2><p>In <b>js/00-config.js</b>, paste this between the quotes after <b>push</b>. This one is safe to be public.</p><textarea id="c" readonly></textarea><button type="button" data-c="c">Copy</button></div>
+<script>
+const $=i=>document.getElementById(i),b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),q=s=>"'"+s.replace(/'/g,"''")+"'";
+$('f').onsubmit=async e=>{e.preventDefault();$('m').textContent='';let u,s;try{u=new URL($('u').value.trim());s=new URL($('s').value.trim());}catch(x){$('m').textContent='Both addresses need to start with https://';return;}
+  if(u.protocol!=='https:'||s.protocol!=='https:'){$('m').textContent='Both addresses need to start with https://';return;}
+  if(!(window.crypto&&crypto.subtle)){$('m').textContent='Open this page from your Hardwood website instead of from a file.';return;}
+  const k=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign']),pub=b64(await crypto.subtle.exportKey('raw',k.publicKey)),priv=(await crypto.subtle.exportKey('jwk',k.privateKey)).d,secret=b64(crypto.getRandomValues(new Uint8Array(32)));
+  $('a').value=btoa(JSON.stringify({pub,priv,secret,contact:'mailto:'+$('e').value.trim()}));$('b').value=`select hardwood.push_start(${q(u.origin+'/functions/v1/remind')}, ${q(secret)}, ${q(s.href)});`;$('c').value=pub;$('o').hidden=false;$('o').scrollIntoView({behavior:'smooth'});};
+document.addEventListener('click',async e=>{const c=e.target.dataset.c;if(!c)return;$(c).select();try{await navigator.clipboard.writeText($(c).value);e.target.textContent='Copied';}catch(x){document.execCommand('copy');}});
+</script></body></html>

@@ -2,6 +2,8 @@
 
 A single-page volleyball coaching app. No build step, and no server unless you turn on accounts: open `index.html` in a browser, or host the folder on GitHub Pages. Data is saved in the browser's local storage.
 
+Hardwood, the basketball app, lives in `hardwood/` and has its own README. Tap the app name at the top of the sidebar to switch. The two keep separate teams, stats and offline caches. `js/40-sport.js` draws that menu and is the same file in both apps.
+
 ## Folder layout
 
 ```
@@ -35,6 +37,7 @@ js/   (loaded in this order; all share one global scope)
   19-guide.js           first-use guide
   20-extended-rotation.js  7 or 8 player rotation for live matches
   39-shell.js           page headings, phone tab bar, and which section sits first under the tabs
+  40-sport.js           the menu that switches to Hardwood
   99-start.js           first render (must stay last)
 ```
 

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardwood</title>
+<meta name="theme-color" content="#143528">
+<meta name="apple-mobile-web-app-title" content="Hardwood">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/features.css">
+<link rel="stylesheet" href="css/extras.css">
+<link rel="stylesheet" href="css/icons.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/learn.css">
+<link rel="stylesheet" href="css/design.css">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<aside>
+  <h1>Hardwood</h1>
+  <select id="teamSide" class="team-side" aria-label="Switch team"></select>
+  <button type="button" class="search-btn" id="openSearch">Search</button>
+  <nav id="tabs" aria-label="Main">
+    <button data-t="today" class="pl-only">Today</button>
+    <button data-t="mystats" class="pl-only">My stats</button>
+    <button data-t="home">Home</button>
+    <p class="navhead">Plan</p>
+    <button data-t="roster">Roster</button>
+    <button data-t="drills">Drills</button>
+    <button data-t="practice">Practice planner</button>
+    <button data-t="pmatch">Scrimmage</button>
+    <button data-t="board">Whiteboard</button>
+    <p class="navhead">Learn</p>
+    <button data-t="lessons">Lessons</button>
+    <button data-t="rotations">Sets</button>
+    <button data-t="quiz">Quiz</button>
+    <p class="navhead">Game day</p>
+    <button data-t="gameday">Game day</button>
+    <button data-t="stats">Live game</button>
+    <p class="navhead">Review</p>
+    <button data-t="analytics">Season</button>
+    <p class="navhead acct">Account</p>
+    <button data-t="account" class="acct">Account</button>
+  </nav>
+  <button class="guide-btn" id="openGuide" type="button">How Hardwood works</button>
+</aside>
+<main>
+
+<section id="home">
+  <div class="home-two" id="homeTop">
+    <div class="panel"><h2>Next game</h2><div id="homeGame"></div></div>
+    <div class="panel"><h2>Recent results</h2><div id="homeRecent" class="hm-res"></div></div>
+  </div>
+  <div class="panel"><h2>Due for an evaluation</h2><div id="homeEval"></div><button class="btn alt" type="button" data-go="drills" style="margin-top:16px">Rate players in Drills</button></div>
+</section>
+
+<section id="roster">
+  <div class="panel team-panel">
+    <h2>Teams</h2>
+    <p class="empty">Each team keeps its own roster, lineups, stats, practices and schedule. Switching reloads the app on the other team.</p>
+    <div class="row">
+      <label>Current team<select id="teamSel"></select></label>
+      <label>Team name<input id="teamName" placeholder="Varsity, JV, 2027 season..."></label>
+      <button class="btn alt" id="teamRename">Rename</button>
+      <button class="btn" id="teamAdd">Add team</button>
+      <button class="btn del" id="teamDel">Delete team</button>
+    </div>
+    <label class="team-copy"><input type="checkbox" id="teamCopy"> Start a new team with the current players (names, numbers, positions and photos, but no stats)</label>
+    <p class="empty" id="teamMsg" role="status"></p>
+  </div>
+  <div class="panel">
+    <h2>Add a player</h2>
+    <div class="row">
+      <label>Name<input id="pName" placeholder="Maya Lopez"></label>
+      <label>Number<input id="pNum" type="number" min="0" max="99" style="width:80px"></label>
+      <div class="ph-field"><span class="ph-label">Photo (optional)</span><div class="ph-pick"><span class="avatar" id="pPhotoPrev">+</span><label class="ph-btn">Choose photo<input id="pPhoto" type="file" accept="image/*" hidden></label><button type="button" class="ph-rm" id="pPhotoClear" hidden>Remove</button></div></div>
+      <label>Position
+        <select id="pPos"><option>Point guard</option><option>Shooting guard</option><option>Small forward</option><option>Power forward</option><option>Center</option></select>
+      </label>
+      <button class="btn" id="addPlayer">Add player</button>
+    </div>
+  </div>
+  <div class="panel" id="bulkPanel">
+    <h2>Add several players at once</h2>
+    <p class="empty">One player per line: name, number, position. For example: <em>Maya Lopez, 3, Point guard</em>. Number and position are optional. Positions can be short: PG, SG, SF, PF, C.</p>
+    <textarea id="bulkText" rows="5" placeholder="Maya Lopez, 3, PG&#10;Jordan Kim, 7, SF&#10;Riley Chen, 12, C" style="width:100%"></textarea>
+    <div class="row"><button class="btn" id="bulkAdd" type="button">Add these players</button><span class="empty" id="bulkMsg" role="status"></span></div>
+  </div>
+  <div class="panel"><h2>Roster</h2><p class="empty roster-hint">Select a player to view their drill history and skill averages.</p><div id="rosterList"></div></div>
+  <div class="panel player-profile-panel" id="playerProfile" hidden aria-live="polite">
+    <div class="profile-heading"><div class="ph-who"><span id="profileAvatar"></span><div><p class="eyebrow"></p><h2 id="profileName">Player profile</h2><p class="empty" id="profileMeta"></p></div></div><button type="button" class="btn alt" id="closePlayerProfile">Back to roster</button></div>
+    <h3 class="profile-subheading">Skill averages</h3><div class="ability-layout"><svg id="profileAbilityChart" class="ability-chart" viewBox="-20 0 300 240" role="img" aria-label="Radar chart showing player ability levels across six basketball skills"></svg><div id="profileAbilityLegend" class="ability-legend" hidden></div><div id="profileSkills" class="profile-skills"></div></div>
+    <h3 class="profile-subheading">Progress over time</h3><div id="profileProgress" class="profile-progress"></div>
+    <h3 class="profile-subheading">Completed drills</h3><div id="profileDrills" class="profile-drills"></div>
+  </div>
+  <div class="panel"><h2>Backup and restore</h2><p class="empty">Save all your data to a file, or load a saved file to restore it.</p><div class="row"><button class="btn" id="exportData" type="button">Export data</button><button class="btn alt" id="importBtn" type="button">Import data</button><input id="importData" type="file" accept=".json,application/json" hidden></div><p class="empty" id="dataMsg" role="status"></p></div>
+  <div class="panel about-panel"><h2>About Hardwood</h2>
+    <p class="empty">Version <span id="appVersion"></span>. Without an account, your data stays on this device. With one, it is saved in your team's own online database. Hardwood has no ads or tracking.</p>
+    <div class="row"><a class="btn alt" href="privacy.html" target="_blank" rel="noopener">Privacy policy</a><button class="btn alt" id="aboutGuide" type="button">How Hardwood works</button></div>
+  </div>
+</section>
+
+<section id="lineup" hidden>
+  <div class="panel">
+    <h2>Starting five</h2>
+    <p class="empty" id="lineupHint"></p>
+    <div class="ln-two"><div id="court" class="ln-court"></div><div id="lineupPick" class="ln-pick"></div></div>
+    <div class="lineup-saved-controls">
+      <label>Saved lineup<select id="savedLineupSelect"><option value="">Current lineup (unsaved)</option></select></label>
+      <label>Lineup name<input id="lineupName" placeholder="e.g. Small and fast"></label>
+      <button class="btn" id="saveLineup" type="button">Save lineup</button>
+      <button class="btn alt" id="deleteLineup" type="button">Delete selected</button>
+      <button class="btn alt" id="clearLineup" type="button">Clear lineup</button>
+    </div>
+    <p class="empty" id="lineupMessage" role="status" aria-live="polite"></p>
+  </div>
+  <div class="panel"><h2>Minutes plan</h2><p class="empty">Tap a box to put a player on the floor for that half of a quarter. Each box is 4 minutes, and every column should add up to five.</p><div id="subPlan"></div></div>
+</section>
+
+<section id="stats" hidden><div id="lg"></div>
+  <div class="panel" id="boxPanel" hidden></div><div class="panel" id="logPanel" hidden></div><div class="panel" id="scoutPanel" hidden></div><div class="panel" id="setupPanel" hidden></div>
+</section>
+
+<!-- Learn tabs are drawn by js/27, 28 and 29 -->
+<section id="lessons" hidden></section>
+<section id="rotations" hidden></section>
+<section id="quiz" hidden></section>
+<!-- a player's own pages, drawn by js/32 and 33 -->
+<section id="today" hidden></section>
+<section id="mystats" hidden></section>
+<section id="account" hidden></section>
+
+<section id="drills" hidden>
+  <div class="panel"><h2>Drills your team needs</h2><p class="empty">Based on player ratings. Tap a drill to open it.</p><label class="inline-num">Flag players with a skill average below <input id="weakBelow" type="number" min="2" max="9" step="0.5" value="6"></label><div id="practiceRecs" class="recs"></div></div>
+  <div class="drill-toolbar"><div><p class="eyebrow">TRAINING LIBRARY</p><h2 style="margin:0">Find the right rep</h2></div><button class="btn" type="button" id="toggleDrillForm">+ Add a drill</button></div>
+  <div id="drillFormWrap" hidden><form class="drill-form" id="newDrillForm"><label>Drill name<input id="newDrillName" required maxlength="70" placeholder="e.g. Two-ball dribbling"></label><label>Skill<select id="newDrillSkill"></select></label><label>Level<select id="newDrillLevel"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label><label>Players needed<input id="newDrillPlayers" value="Any" maxlength="20"></label><label class="wide">Description<textarea id="newDrillDescription" rows="3" required placeholder="What players do and what the drill develops"></textarea></label><div class="wide row"><button class="btn" type="submit">Save drill</button><button class="btn alt" type="button" id="cancelDrillForm">Cancel</button></div></form></div>
+  <div class="panel"><div class="row"><label>Search<input id="dSearch" placeholder="Search drills"></label></div></div>
+  <div class="pills" id="drillPills" role="tablist" aria-label="Skills"></div>
+  <div id="drillList"></div>
+</section>
+
+<section id="board" hidden>
+  <div class="panel">
+    <h2>Whiteboard</h2>
+    <p class="empty" id="boardHint" style="margin-bottom:10px"></p>
+    <div class="legend" id="legend"></div>
+    <div class="board" id="boardWrap"><canvas id="cv" width="720" height="440"></canvas><div id="dots"></div></div>
+    <div class="row" style="margin-top:12px" id="boardTools"></div>
+  </div>
+</section>
+
+<section id="gameday" hidden>
+  <button hidden id="goStats" type="button"></button>
+  <div class="panel"><h2>Season schedule</h2>
+    <div class="row"><label>Date<input id="schDate" type="date"></label><label>Opponent<input id="schOpp" placeholder="Opponent"></label><label>Location<input id="schLoc" placeholder="Gym or address"></label><button class="btn" id="schAdd" type="button">Add game</button></div>
+    <div id="scheduleList" class="sch-list"></div>
+  </div>
+  <div class="panel"><h2>Game details</h2><div class="game-setup-grid"><label>Opponent<input id="gameOpponent" placeholder="Opponent name"></label><label>Date<input id="gameDate" type="date"></label><label>Location<input id="gameLocation" placeholder="Gym or venue"></label></div><div class="row" style="margin-top:12px"><button class="btn alt" id="saveGameInfo">Save game details</button><button class="btn alt" id="printSheet">Print game sheet</button></div></div>
+  <div class="panel"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Starting five</h2><span class="row"><button class="btn alt" type="button" data-go="lineup">Edit lineup</button><button class="btn alt" id="printLineupCard" type="button">Print lineup card</button></span></div><div id="gameStartingSix" class="game-day-six" style="margin-top:12px"></div></div>
+</section>
+<section id="pmatch" hidden>
+  <div class="panel"><h2>Scrimmage</h2><div id="pmBody"></div></div>
+  <details class="quick-add"><summary>Add a player to the roster</summary><div class="row"><label>Name<input class="qa-name" placeholder="Player name" autocomplete="off"></label><label>Number<input class="qa-num" type="number" min="0" max="99" inputmode="numeric" style="width:90px"></label><label>Position<select class="qa-pos"></select></label><button class="btn qa-add" type="button">Add to roster</button></div><p class="qa-msg empty" role="status"></p></details>
+</section>
+<section id="practice" hidden>
+  <div class="panel">
+    <h2>Practice planner</h2>
+    <div class="plan-two"><div id="practiceCalendar" class="calendar"></div><div class="plan-form">
+    <div class="row">
+      <label>Date<input id="practiceDate" type="date"></label>
+      <label>Duration (minutes)<input id="practiceDuration" type="number" min="15" max="240" value="90"></label>
+      <label>Focus<select id="practiceFocus"><option>Ball handling</option><option>Passing</option><option>Shooting</option><option>Finishing</option><option>Rebounding</option><option>Defense</option><option>Team play</option></select></label>
+    </div>
+    <label style="margin-top:12px">Practice notes<textarea id="practiceNotes" rows="3" placeholder="Goals, reminders, or coaching points"></textarea></label>
+    <div class="row" style="margin-top:14px"><button class="btn" id="savePractice">Save practice</button><button class="btn alt" id="clearPractice">Clear plan</button><button class="btn alt" id="copyLastPractice" type="button">Copy last practice</button></div>
+    <p class="empty" id="practiceMessage" role="status"></p>
+    </div></div>
+  </div>
+  <div class="panel"><h2>Saved practice</h2><div id="savedPractice"></div></div>
+</section>
+<section id="analytics" hidden>
+  <div class="panel"><h2>Season overview</h2><div id="seasonOverview" class="metric-grid"></div></div>
+  <div class="panel"><h2>Simulated season</h2><p class="empty">Fill the app with a practice season: 10 games, player stats, drill ratings, and practices. Handy for trying out the analytics.</p><div class="row"><button class="btn" id="loadSim" type="button">Load simulated season</button><button class="btn alt" id="clearSim" type="button">Clear simulated season</button></div><p class="empty" id="simMsg" role="status" aria-live="polite"></p></div>
+  <div class="panel"><h2>Where points come from</h2><div id="costPanel"></div></div>
+  <div class="panel"><h2>Trends</h2><div id="trendPanel"></div></div>
+  <div class="panel"><h2>Game history</h2><div id="seasonHistory"></div></div>
+  <div class="panel"><h2>Player totals</h2><div id="seasonPlayerStats"></div></div>
+  <div class="panel"><h2>Opponent scouting</h2><div id="scoutSeason"></div></div>
+  <div class="panel"><h2>Export</h2><p class="empty">Download every saved game and player stat as a spreadsheet file (CSV).</p><button class="btn alt" id="exportSeasonCsv" type="button">Export season CSV</button></div>
+</section>
+</main>
+<script src="js/00-config.js"></script>
+<script src="js/vendor/supabase.js"></script>
+<script src="js/01-core.js"></script>
+<script src="js/02-roster.js"></script>
+<script src="js/03-lineup.js"></script>
+<script src="js/04-game-math.js"></script>
+<script src="js/05-drills.js"></script>
+<script src="js/06-whiteboard.js"></script>
+<script src="js/07-live-game.js"></script>
+<script src="js/08-gameday-home.js"></script>
+<script src="js/09-scrimmage.js"></script>
+<script src="js/10-planner.js"></script>
+<script src="js/11-season.js"></script>
+<script src="js/12-tools.js"></script>
+<script src="js/13-simulated-season.js"></script>
+<script src="js/15-schedule-calendar.js"></script>
+<script src="js/16-reports.js"></script>
+<script src="js/19-guide.js"></script>
+<script src="js/21-teams.js"></script>
+<script src="js/22-safety.js"></script>
+<script src="js/23-onboarding.js"></script>
+<script src="js/24-organize.js"></script>
+<script src="js/25-flow.js"></script>
+<script src="js/26-court-model.js"></script>
+<script src="js/27-sets.js"></script>
+<script src="js/28-lessons.js"></script>
+<script src="js/29-quiz.js"></script>
+<script src="js/30-practice-run.js"></script>
+<script src="js/31-team-code.js"></script>
+<script src="js/32-player-home.js"></script>
+<script src="js/33-accounts.js"></script>
+<script src="js/34-captions.js"></script>
+<script src="js/34-videos.js"></script>
+<script src="js/35-workout.js"></script>
+<script src="js/36-make-the-call.js"></script>
+<script src="js/37-team-week.js"></script>
+<script src="js/38-reminders.js"></script>
+<script src="js/39-shell.js"></script>
+<script src="js/40-sport.js"></script>
+<script src="js/99-start.js"></script>
+</body>
+</html>
