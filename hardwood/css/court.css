@@ -121,3 +121,8 @@ aside{isolation:isolate}aside::after{--d:url(../icons/dragon-rise.svg);z-index:-
   .stats-active .lgright{padding:16px 14px}.lga{min-height:54px}.c-p .circ.jsy{width:58px;height:58px;font-size:1.5rem}.c-p{font-size:.95rem}
 }
 @media print{aside::after,#ph::before,.profile-heading::before,.five::before,.lgcourt::after{content:none}}
+
+/* drills: what to coach and when to move on */
+.dcoach{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:4px 28px;margin:12px 0 0;padding:12px 16px;background:var(--panel2);border-radius:16px;max-width:760px}.dcoach dt{font-size:.9rem;color:var(--mute)}.dcoach dd{margin:0;font-weight:600}
+.dsub{margin:18px 0 0}.dsub~.dsub{margin-top:38px}#runner .dcoach{background:var(--navy2);max-width:640px}#runner .dcoach dt{color:#fff}
+#runner .runin{grid-template-columns:minmax(0,1fr)!important;width:100%;box-sizing:border-box}#runner .runin>*{min-width:0;max-width:100%}

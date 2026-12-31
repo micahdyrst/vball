@@ -22,6 +22,7 @@ js/   (loaded in this order; all share one global scope)
   03-lineup.js          starting six, rotations, saved lineups
   04-stat-basics.js     stat actions, error types
   05-drills.js          drill library and rating buttons
+  05-drills-basics.js   the five basics for each skill, with coaching cues and targets
   06-whiteboard.js      whiteboard
   07-live-match.js      live scoring, stat entry, court, net, bench, end match
   08-gameday-home.js    game-day hub and home screen
@@ -105,3 +106,10 @@ Every screen now shares one look, modeled on a paper scoresheet: white pages, th
 ## Version 1.7: redrawn videos
 
 All 19 videos and the exercise clips are redrawn as a coach's whiteboard: marker lines, X's and O's, handwriting, and one-color athletes for the skills. Narration, timing and coaching points are the same. To update from 1.6, replace the `videos` folder, `sw.js`, `README.md` and `js/22-safety.js`.
+
+## Where the basics drills come from
+Adapted and reworded from these coaching sources. Some targets are our own starting points.
+- The Art of Coaching Volleyball: Volleyball Drills, Collection 2 (2017), and its drills for beginning players
+- Special Olympics Volleyball Coaching Guide
+- Saint Paul Parks and Recreation: 8-week volleyball training plan
+- Junior Volleyball Association: article on serving habits

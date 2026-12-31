@@ -70,5 +70,5 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
 }
 
 /* About */
-const APP_VERSION = '1.2';
+const APP_VERSION = '1.3';
 { const v = $('#appVersion'); if (v) v.textContent = APP_VERSION; const g = $('#aboutGuide'); if (g) g.onclick = () => { const b = $('#openGuide'); if (b) b.click(); }; }

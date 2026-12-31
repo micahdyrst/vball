@@ -78,8 +78,13 @@ function ratingHTML(idx){
 }
 function drillCard(d,idx){
   const open=openDrill===idx, favorite=state.favoriteDrills.includes(d[0]), custom=state.customDrills.some(x=>x[0]===d[0]);
-  return `<div class="drill"><button class="dhead" data-open="${idx}" aria-expanded="${open}"><span class="dname">${esc(d[0])}</span><span class="tag">${esc(d[3])} players</span></button><p style="margin:8px 0 0">${esc(d[4])}</p><div class="drill-actions"><button type="button" class="btn alt favorite-btn ${favorite?'active':''}" data-fav="${idx}" aria-pressed="${favorite}">${favorite?'★ Favorited':'☆ Favorite'}</button>${custom?`<button type="button" class="btn del" data-remove="${idx}">Remove drill</button>`:`<button type="button" class="btn del" data-hide="${idx}">Remove from library</button>`}</div>`+
+  return `<div class="drill"><button class="dhead" data-open="${idx}" aria-expanded="${open}"><span class="dname">${esc(d[0])}</span><span class="tag">${d[3]==='Any'?'Any number':esc(d[3])+(d[3]==='1'?' player':' players')}</span></button><p style="margin:8px 0 0">${esc(d[4])}</p>${coachHTML(d[0])}<div class="drill-actions"><button type="button" class="btn alt favorite-btn ${favorite?'active':''}" data-fav="${idx}" aria-pressed="${favorite}">${favorite?'★ Favorited':'☆ Favorite'}</button>${custom?`<button type="button" class="btn del" data-remove="${idx}">Remove drill</button>`:`<button type="button" class="btn del" data-hide="${idx}">Remove from library</button>`}</div>`+
     (open ? `<div class="dmore"><h4>How to run it</h4><p style="margin:0 0 14px">${esc(DETAILS[d[0]] || d[4])}</p><h4>Rate each player (1 to 10)</h4>${ratingHTML(idx)}</div>` : '') + '</div>';
+}
+/* inside a skill, the five basics come first, in teaching order */
+function drillGroups(l){
+  const card=d=>drillCard(d,DRILLS.indexOf(d)),b=drillSkill==='Favorites'?[]:l.filter(d=>basicOf(d[0])).sort((x,y)=>basicOf(x[0]).i-basicOf(y[0]).i),rest=l.filter(d=>!b.includes(d));
+  return b.length?`<h3 class="dsub">The basics, in order</h3>${b.map(card).join('')}${rest.length?`<h3 class="dsub">More drills</h3>${rest.map(card).join('')}`:''}`:l.map(card).join('');
 }
 function renderDrills(){
   const q=$('#dSearch').value.toLowerCase(), all=visibleDrills(), list=all.filter(d=>!q||(d[0]+d[4]).toLowerCase().includes(q));
@@ -87,7 +92,7 @@ function renderDrills(){
   $('#drillPills').innerHTML=`<button class="pill" role="tab" data-s="Favorites" aria-selected="${drillSkill==='Favorites'}">★ Favorites<small>${favorites.length}</small></button>`+SKILLS.map(skill=>`<button class="pill" role="tab" data-s="${skill}" aria-selected="${skill===drillSkill}">${skill}<small>${list.filter(d=>d[1]===skill).length}</small></button>`).join('');
   const shown=drillSkill==='Favorites'?favorites:list.filter(d=>d[1]===drillSkill);
   const heading=drillSkill==='Favorites'?'★ Favorite drills':drillSkill;
-  $('#drillList').innerHTML=`<div class="group"><h2>${heading}</h2>`+(shown.length?shown.map(d=>drillCard(d,DRILLS.indexOf(d))).join(''):drillSkill==='Favorites'?'<p class="empty">No favorites yet. Select ☆ Favorite on any drill to add it here.</p>':'<p class="empty">No drills in this skill match your search.</p>')+'</div>';
+  $('#drillList').innerHTML=`<div class="group"><h2>${heading}</h2>`+(shown.length?drillGroups(shown):drillSkill==='Favorites'?'<p class="empty">No favorites yet. Select ☆ Favorite on any drill to add it here.</p>':'<p class="empty">No drills in this skill match your search.</p>')+'</div>';
 }
 function toggleFavorite(idx){const name=DRILLS[idx][0];state.favoriteDrills=state.favoriteDrills.includes(name)?state.favoriteDrills.filter(x=>x!==name):[...state.favoriteDrills,name];save();renderDrills();}
 $('#drillList').addEventListener('click', e => handleDrillAction(e));
